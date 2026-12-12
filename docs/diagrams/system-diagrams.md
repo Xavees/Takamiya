@@ -6,20 +6,20 @@ Documento consolidado de projeto, não engenharia reversa de funcionalidades exi
 
 ## Índice
 
-| ID | Diagrama | Escopo |
-|---|---|---|
-| DIA001 | [Contexto](#dia001--contexto) | Sistema e externos |
-| DIA002 | [Casos de uso](#dia002--casos-de-uso) | MVP e extensão futura |
-| DIA003 | [Containers](#dia003--containers) | C4 nível 2 |
-| DIA004 | [Componentes](#dia004--componentes) | Módulos e dependências |
-| DIA005 | [Classes](#dia005--classes) | Domínio, portas e casos de uso |
-| DIA006 | [DER](#dia006--der) | 12 tabelas do SQL |
-| DIA007 | [Adicionar desejo](#dia007--adicionar-desejo) | Sequência |
-| DIA008 | [Monitoramento](#dia008--monitoramento) | Atividades |
-| DIA009 | [Notificações](#dia009--notificações) | Sequência |
-| DIA010 | [Promoções](#dia010--promoções) | Estados |
-| DIA011 | [Notificação](#dia011--notificação) | Estados |
-| DIA012 | [Implantação](#dia012--implantação) | Infraestrutura |
+| ID     | Diagrama                                      | Escopo                         |
+| ------ | --------------------------------------------- | ------------------------------ |
+| DIA001 | [Contexto](#dia001--contexto)                 | Sistema e externos             |
+| DIA002 | [Casos de uso](#dia002--casos-de-uso)         | MVP e extensão futura          |
+| DIA003 | [Containers](#dia003--containers)             | C4 nível 2                     |
+| DIA004 | [Componentes](#dia004--componentes)           | Módulos e dependências         |
+| DIA005 | [Classes](#dia005--classes)                   | Domínio, portas e casos de uso |
+| DIA006 | [DER](#dia006--der)                           | 12 tabelas do SQL              |
+| DIA007 | [Adicionar desejo](#dia007--adicionar-desejo) | Sequência                      |
+| DIA008 | [Monitoramento](#dia008--monitoramento)       | Atividades                     |
+| DIA009 | [Notificações](#dia009--notificações)         | Sequência                      |
+| DIA010 | [Promoções](#dia010--promoções)               | Estados                        |
+| DIA011 | [Notificação](#dia011--notificação)           | Estados                        |
+| DIA012 | [Implantação](#dia012--implantação)           | Infraestrutura                 |
 
 ## Convenções
 
@@ -510,12 +510,12 @@ erDiagram
     users ||--o{ notification_recipients : recebe
 ```
 
-| Tabela | Unicidade adicional |
-|---|---|
-| store_products | store_id, external_id_type, external_id |
-| wishlist_items | user_id, store_product_id |
-| current_prices | store_product_id, region, currency |
-| promotions | store_product_id, region, currency somente quando ended_at IS NULL |
+| Tabela         | Unicidade adicional                                                |
+| -------------- | ------------------------------------------------------------------ |
+| store_products | store_id, external_id_type, external_id                            |
+| wishlist_items | user_id, store_product_id                                          |
+| current_prices | store_product_id, region, currency                                 |
+| promotions     | store_product_id, region, currency somente quando ended_at IS NULL |
 
 São 12 tabelas, 13 FKs, duas PKs compostas e 10 índices adicionais. Relações identificadoras (FK integrante da PK) têm linha sólida; demais, tracejada. CASCADE para associações de guild, desejos por usuário e destinatários por usuário/notificação; demais FKs RESTRICT. Não há tabela de biblioteca/DLCs dedicada no MVP. O SQL não garante sozinho deduplicação semântica ou consentimento de menções. ADR-006, ADR-011, ADR-012, ADR-016–ADR-018.
 

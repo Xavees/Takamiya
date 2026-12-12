@@ -4,28 +4,29 @@ Consolidação da etapa 00.10 e revisões de modelagem de 10/12/2026, preparada 
 
 Preservar [ADR operacional 0001](0001-environment-and-persistence.md). Ela possui numeração própria; não substituir. Os registros de planejamento estão reunidos neste documento, mantendo seus identificadores originais.
 
-| ID | Decisão | Estado |
-|---|---|---|
-| ADR-001 | [Monólito modular](#adr-001) | Aceita no planejamento |
-| ADR-002 | [Clean Architecture pragmática](#adr-002) | Aceita no planejamento |
-| ADR-003 | [Ports and Adapters](#adr-003) | Aceita no planejamento |
-| ADR-004 | [Comunicação interna direta](#adr-004) | Aceita no planejamento |
-| ADR-005 | [NestJS Standalone](#adr-005) | Aceita no planejamento |
-| ADR-006 | [PostgreSQL + TypeORM](#adr-006) | Aceita no planejamento |
-| ADR-007 | [Persistência de notificações](#adr-007) | Aceita no planejamento |
-| ADR-008 | [Monitoramento centralizado de preços](#adr-008) | Aceita no planejamento |
-| ADR-009 | [Agendamento interno](#adr-009) | Aceita no planejamento |
-| ADR-010 | [Infraestrutura de custo zero](#adr-010) | Aceita no planejamento |
-| ADR-011 | [Representação monetária](#adr-011) | Aceita no planejamento |
-| ADR-012 | [Identidade de produto por loja](#adr-012) | Aceita no planejamento |
-| ADR-013 | [Testes automatizados e CI](#adr-013) | Aceita no planejamento |
-| ADR-014 | [Privacy by Design](#adr-014) | Aceita no planejamento |
-| ADR-015 | [Simplicidade primeiro](#adr-015) | Aceita no planejamento |
-| ADR-016 | [Utilizar VARCHAR com CHECK em vez de ENUM nativo](#adr-016) | Aceita no planejamento |
-| ADR-017 | [Utilizar migrations como fonte oficial da estrutura do banco](#adr-017) | Aceita no planejamento |
+| ID      | Decisão                                                                     | Estado                 |
+| ------- | --------------------------------------------------------------------------- | ---------------------- |
+| ADR-001 | [Monólito modular](#adr-001)                                                | Aceita no planejamento |
+| ADR-002 | [Clean Architecture pragmática](#adr-002)                                   | Aceita no planejamento |
+| ADR-003 | [Ports and Adapters](#adr-003)                                              | Aceita no planejamento |
+| ADR-004 | [Comunicação interna direta](#adr-004)                                      | Aceita no planejamento |
+| ADR-005 | [NestJS Standalone](#adr-005)                                               | Aceita no planejamento |
+| ADR-006 | [PostgreSQL + TypeORM](#adr-006)                                            | Aceita no planejamento |
+| ADR-007 | [Persistência de notificações](#adr-007)                                    | Aceita no planejamento |
+| ADR-008 | [Monitoramento centralizado de preços](#adr-008)                            | Aceita no planejamento |
+| ADR-009 | [Agendamento interno](#adr-009)                                             | Aceita no planejamento |
+| ADR-010 | [Infraestrutura de custo zero](#adr-010)                                    | Aceita no planejamento |
+| ADR-011 | [Representação monetária](#adr-011)                                         | Aceita no planejamento |
+| ADR-012 | [Identidade de produto por loja](#adr-012)                                  | Aceita no planejamento |
+| ADR-013 | [Testes automatizados e CI](#adr-013)                                       | Aceita no planejamento |
+| ADR-014 | [Privacy by Design](#adr-014)                                               | Aceita no planejamento |
+| ADR-015 | [Simplicidade primeiro](#adr-015)                                           | Aceita no planejamento |
+| ADR-016 | [Utilizar VARCHAR com CHECK em vez de ENUM nativo](#adr-016)                | Aceita no planejamento |
+| ADR-017 | [Utilizar migrations como fonte oficial da estrutura do banco](#adr-017)    | Aceita no planejamento |
 | ADR-018 | [Utilizar catálogo sob demanda e preservar o histórico comercial](#adr-018) | Aceita no planejamento |
 
 ## Restrições transversais
+
 - Wishlist: 40 jogos por usuário; DLCs monitoradas: 80 por usuário, independentemente dos servidores. Limite global inicial: 500 produtos distintos.
 - Não executar SQL de referência diretamente nem implementar módulos durante a PAUSE.
 - A05 (digests de imagens) permanece adiada até a primeira release.

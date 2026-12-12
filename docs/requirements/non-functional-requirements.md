@@ -206,17 +206,17 @@ Esse grupo será especialmente importante caso precisemos abandonar a Oracle Clo
 
 ## 3. Metas técnicas
 
-| Indicador | Meta ou restrição |
-| --- | --- |
-| Custo mensal | R$ 0,00 (obrigatório) |
-| Interações Discord | Resposta ou confirmação em até 3 s |
-| Operações internas simples | Até 1 s em condições normais |
-| Disponibilidade mensal | 99% (meta, não garantia) |
-| Memória do bot | Inferior a 256 MB, excluindo PostgreSQL |
-| Monitoramento de preços | Intervalo inicial de 60 minutos |
-| Cobertura | 80% em linhas para domínio e casos de uso |
-| Produtos distintos monitorados | 500 inicialmente, incluindo DLCs |
-| Comunidade inicial | Até 50 membros; pelo menos 5 usuários simultâneos |
+| Indicador                      | Meta ou restrição                                 |
+| ------------------------------ | ------------------------------------------------- |
+| Custo mensal                   | R$ 0,00 (obrigatório)                             |
+| Interações Discord             | Resposta ou confirmação em até 3 s                |
+| Operações internas simples     | Até 1 s em condições normais                      |
+| Disponibilidade mensal         | 99% (meta, não garantia)                          |
+| Memória do bot                 | Inferior a 256 MB, excluindo PostgreSQL           |
+| Monitoramento de preços        | Intervalo inicial de 60 minutos                   |
+| Cobertura                      | 80% em linhas para domínio e casos de uso         |
+| Produtos distintos monitorados | 500 inicialmente, incluindo DLCs                  |
+| Comunidade inicial             | Até 50 membros; pelo menos 5 usuários simultâneos |
 
 As metas de capacidade, desempenho, disponibilidade e memória exigem validação operacional.
 
@@ -243,7 +243,6 @@ Com base nos requisitos não funcionais, estabelecemos as seguintes restrições
 Observe que o NestJS será nosso framework principal, mas as regras centrais de negócio não deverão depender diretamente dele.
 
 Essa independência nos permitirá alterar bibliotecas, integrações ou até mesmo frameworks futuramente com menor impacto no sistema.
-
 
 ## Origem e aplicação
 

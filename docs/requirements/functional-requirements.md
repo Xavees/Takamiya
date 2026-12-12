@@ -8,12 +8,12 @@ Especificar o comportamento do sistema e orientar casos de uso, issues e testes.
 
 ## Prioridades (MoSCoW)
 
-| Prioridade | Significado |
-| --- | --- |
-| Must | Obrigatório para o MVP |
-| Should | Importante, podendo ser entregue após o MVP |
-| Could | Complementar |
-| Won't | Fora do escopo atual |
+| Prioridade | Significado                                 |
+| ---------- | ------------------------------------------- |
+| Must       | Obrigatório para o MVP                      |
+| Should     | Importante, podendo ser entregue após o MVP |
+| Could      | Complementar                                |
+| Won't      | Fora do escopo atual                        |
 
 **Total:** 90 requisitos — 40 Must, 40 Should e 10 Could. A entrega efetiva seguirá o roadmap e as regras de negócio consolidadas.
 
@@ -23,13 +23,13 @@ Especificar o comportamento do sistema e orientar casos de uso, issues e testes.
 
 Gerenciamento da identidade, dos dados e das preferências dos usuários.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF001 | Cadastrar automaticamente o usuário durante sua primeira interação com o bot. | Must |
-| RF002 | Identificar o usuário pelo seu identificador único do Discord. | Must |
-| RF003 | Permitir consultar o perfil pessoal. | Should |
-| RF004 | Permitir configurar preferências individuais. | Should |
-| RF005 | Permitir solicitar a exclusão dos próprios dados. | Must |
+| ID    | Requisito                                                                     | Prioridade |
+| ----- | ----------------------------------------------------------------------------- | ---------- |
+| RF001 | Cadastrar automaticamente o usuário durante sua primeira interação com o bot. | Must       |
+| RF002 | Identificar o usuário pelo seu identificador único do Discord.                | Must       |
+| RF003 | Permitir consultar o perfil pessoal.                                          | Should     |
+| RF004 | Permitir configurar preferências individuais.                                 | Should     |
+| RF005 | Permitir solicitar a exclusão dos próprios dados.                             | Must       |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -42,14 +42,14 @@ Gerenciamento da identidade, dos dados e das preferências dos usuários.
 
 Gerenciamento das contas vinculadas a plataformas externas.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF006 | Permitir vincular múltiplas contas Steam. | Should |
-| RF007 | Validar a propriedade da conta vinculada por autenticação oficial. | Should |
-| RF008 | Permitir desvincular contas, oferecendo opções de retenção dos jogos. | Should |
-| RF009 | Permitir consultar as contas vinculadas. | Should |
-| RF010 | Permitir sincronizar os dados disponíveis das contas vinculadas. | Should |
-| RF011 | Permitir vincular uma conta Epic Games, caso tecnicamente viável. | Could |
+| ID    | Requisito                                                             | Prioridade |
+| ----- | --------------------------------------------------------------------- | ---------- |
+| RF006 | Permitir vincular múltiplas contas Steam.                             | Should     |
+| RF007 | Validar a propriedade da conta vinculada por autenticação oficial.    | Should     |
+| RF008 | Permitir desvincular contas, oferecendo opções de retenção dos jogos. | Should     |
+| RF009 | Permitir consultar as contas vinculadas.                              | Should     |
+| RF010 | Permitir sincronizar os dados disponíveis das contas vinculadas.      | Should     |
+| RF011 | Permitir vincular uma conta Epic Games, caso tecnicamente viável.     | Could      |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -62,14 +62,14 @@ Gerenciamento das contas vinculadas a plataformas externas.
 
 Gerenciamento das configurações dos servidores Discord.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF012 | Registrar os servidores autorizados a utilizar o bot. | Must |
-| RF013 | Permitir configurar o canal de notificações. | Must |
-| RF014 | Permitir configurar canais específicos por categoria de alerta. | Should |
-| RF015 | Permitir configurar cargos para notificações coletivas. | Should |
-| RF016 | Restringir comandos administrativos a usuários autorizados. | Must |
-| RF017 | Permitir habilitar e desabilitar categorias de notificações. | Should |
+| ID    | Requisito                                                       | Prioridade |
+| ----- | --------------------------------------------------------------- | ---------- |
+| RF012 | Registrar os servidores autorizados a utilizar o bot.           | Must       |
+| RF013 | Permitir configurar o canal de notificações.                    | Must       |
+| RF014 | Permitir configurar canais específicos por categoria de alerta. | Should     |
+| RF015 | Permitir configurar cargos para notificações coletivas.         | Should     |
+| RF016 | Restringir comandos administrativos a usuários autorizados.     | Must       |
+| RF017 | Permitir habilitar e desabilitar categorias de notificações.    | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -81,15 +81,15 @@ Gerenciamento das configurações dos servidores Discord.
 
 Gerenciamento do catálogo de jogos, DLCs e produtos das lojas.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF018 | Permitir pesquisar jogos pelo nome. | Must |
-| RF019 | Permitir localizar jogos pelo identificador da loja. | Must |
-| RF020 | Permitir cadastrar jogos no catálogo interno. | Must |
-| RF021 | Permitir consultar informações de um jogo. | Must |
-| RF022 | Identificar as DLCs relacionadas a um jogo. | Should |
-| RF023 | Diferenciar jogos base, DLCs, demos e outros produtos. | Should |
-| RF024 | Relacionar um mesmo jogo a diferentes lojas. | Could |
+| ID    | Requisito                                              | Prioridade |
+| ----- | ------------------------------------------------------ | ---------- |
+| RF018 | Permitir pesquisar jogos pelo nome.                    | Must       |
+| RF019 | Permitir localizar jogos pelo identificador da loja.   | Must       |
+| RF020 | Permitir cadastrar jogos no catálogo interno.          | Must       |
+| RF021 | Permitir consultar informações de um jogo.             | Must       |
+| RF022 | Identificar as DLCs relacionadas a um jogo.            | Should     |
+| RF023 | Diferenciar jogos base, DLCs, demos e outros produtos. | Should     |
+| RF024 | Relacionar um mesmo jogo a diferentes lojas.           | Could      |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -101,17 +101,17 @@ Gerenciamento do catálogo de jogos, DLCs e produtos das lojas.
 
 Gerenciamento das listas de desejos individuais.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF025 | Adicionar jogos à lista de desejos e informar imediatamente sobre promoções existentes. | Must |
-| RF026 | Permitir remover jogos da lista de desejos. | Must |
-| RF027 | Permitir consultar a lista de desejos. | Must |
-| RF028 | Permitir definir um preço máximo desejado. | Must |
-| RF029 | Permitir selecionar entre qualquer desconto e preço máximo desejado. | Must |
-| RF030 | Permitir alterar os critérios de monitoramento. | Must |
-| RF031 | Permitir pausar o monitoramento de um jogo. | Should |
-| RF032 | Permitir importar listas de desejos externas, quando disponíveis. | Could |
-| RF033 | Permitir adicionar DLCs à lista de desejos. | Should |
+| ID    | Requisito                                                                               | Prioridade |
+| ----- | --------------------------------------------------------------------------------------- | ---------- |
+| RF025 | Adicionar jogos à lista de desejos e informar imediatamente sobre promoções existentes. | Must       |
+| RF026 | Permitir remover jogos da lista de desejos.                                             | Must       |
+| RF027 | Permitir consultar a lista de desejos.                                                  | Must       |
+| RF028 | Permitir definir um preço máximo desejado.                                              | Must       |
+| RF029 | Permitir selecionar entre qualquer desconto e preço máximo desejado.                    | Must       |
+| RF030 | Permitir alterar os critérios de monitoramento.                                         | Must       |
+| RF031 | Permitir pausar o monitoramento de um jogo.                                             | Should     |
+| RF032 | Permitir importar listas de desejos externas, quando disponíveis.                       | Could      |
+| RF033 | Permitir adicionar DLCs à lista de desejos.                                             | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -124,17 +124,17 @@ Gerenciamento das listas de desejos individuais.
 
 Gerenciamento dos jogos e conteúdos adquiridos pelos usuários.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF034 | Permitir o cadastro manual de jogos adquiridos. | Should |
-| RF035 | Permitir remover jogos da biblioteca. | Should |
-| RF036 | Permitir consultar a biblioteca pessoal. | Should |
-| RF037 | Permitir importar automaticamente a biblioteca Steam, quando acessível. | Should |
-| RF038 | Sincronizar automaticamente as bibliotecas a cada 24 horas. | Should |
-| RF039 | Permitir registrar DLCs já adquiridas. | Should |
-| RF040 | Identificar a propriedade das DLCs, incluindo o estado desconhecido. | Should |
-| RF041 | Permitir selecionar o modo de monitoramento de DLCs. | Should |
-| RF042 | Permitir importar bibliotecas de outras plataformas, quando possível. | Could |
+| ID    | Requisito                                                               | Prioridade |
+| ----- | ----------------------------------------------------------------------- | ---------- |
+| RF034 | Permitir o cadastro manual de jogos adquiridos.                         | Should     |
+| RF035 | Permitir remover jogos da biblioteca.                                   | Should     |
+| RF036 | Permitir consultar a biblioteca pessoal.                                | Should     |
+| RF037 | Permitir importar automaticamente a biblioteca Steam, quando acessível. | Should     |
+| RF038 | Sincronizar automaticamente as bibliotecas a cada 24 horas.             | Should     |
+| RF039 | Permitir registrar DLCs já adquiridas.                                  | Should     |
+| RF040 | Identificar a propriedade das DLCs, incluindo o estado desconhecido.    | Should     |
+| RF041 | Permitir selecionar o modo de monitoramento de DLCs.                    | Should     |
+| RF042 | Permitir importar bibliotecas de outras plataformas, quando possível.   | Could      |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -147,17 +147,17 @@ Gerenciamento dos jogos e conteúdos adquiridos pelos usuários.
 
 Consulta, armazenamento e análise dos preços.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF043 | Consultar o preço atual de um produto. | Must |
-| RF044 | Consultar o preço original de um produto, quando disponível. | Must |
-| RF045 | Identificar a porcentagem de desconto. | Must |
-| RF046 | Consultar preços da região brasileira em reais. | Must |
-| RF047 | Armazenar alterações no histórico de preços. | Should |
-| RF048 | Permitir consultar o histórico de preços. | Should |
-| RF049 | Identificar o menor preço registrado pelo sistema. | Should |
-| RF050 | Comparar preços entre diferentes lojas. | Could |
-| RF051 | Identificar a data de encerramento de uma promoção, quando disponível. | Should |
+| ID    | Requisito                                                              | Prioridade |
+| ----- | ---------------------------------------------------------------------- | ---------- |
+| RF043 | Consultar o preço atual de um produto.                                 | Must       |
+| RF044 | Consultar o preço original de um produto, quando disponível.           | Must       |
+| RF045 | Identificar a porcentagem de desconto.                                 | Must       |
+| RF046 | Consultar preços da região brasileira em reais.                        | Must       |
+| RF047 | Armazenar alterações no histórico de preços.                           | Should     |
+| RF048 | Permitir consultar o histórico de preços.                              | Should     |
+| RF049 | Identificar o menor preço registrado pelo sistema.                     | Should     |
+| RF050 | Comparar preços entre diferentes lojas.                                | Could      |
+| RF051 | Identificar a data de encerramento de uma promoção, quando disponível. | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -170,17 +170,17 @@ Consulta, armazenamento e análise dos preços.
 
 Responsável pelas verificações automatizadas.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF052 | Executar verificações periódicas de preços. | Must |
-| RF053 | Identificar alterações nos preços monitorados. | Must |
-| RF054 | Identificar promoções que atendam aos critérios dos usuários. | Must |
-| RF055 | Compartilhar consultas de um mesmo produto entre usuários. | Must |
-| RF056 | Monitorar DLCs relacionadas à biblioteca dos usuários. | Should |
-| RF057 | Registrar falhas durante as verificações. | Must |
-| RF058 | Realizar novas tentativas após falhas temporárias, respeitando os limites das APIs. | Must |
-| RF059 | Impedir execuções simultâneas desnecessárias do monitoramento. | Must |
-| RF060 | Permitir alterar o intervalo das verificações por configuração. | Should |
+| ID    | Requisito                                                                           | Prioridade |
+| ----- | ----------------------------------------------------------------------------------- | ---------- |
+| RF052 | Executar verificações periódicas de preços.                                         | Must       |
+| RF053 | Identificar alterações nos preços monitorados.                                      | Must       |
+| RF054 | Identificar promoções que atendam aos critérios dos usuários.                       | Must       |
+| RF055 | Compartilhar consultas de um mesmo produto entre usuários.                          | Must       |
+| RF056 | Monitorar DLCs relacionadas à biblioteca dos usuários.                              | Should     |
+| RF057 | Registrar falhas durante as verificações.                                           | Must       |
+| RF058 | Realizar novas tentativas após falhas temporárias, respeitando os limites das APIs. | Must       |
+| RF059 | Impedir execuções simultâneas desnecessárias do monitoramento.                      | Must       |
+| RF060 | Permitir alterar o intervalo das verificações por configuração.                     | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -193,19 +193,19 @@ Responsável pelas verificações automatizadas.
 
 Gerenciamento do envio e histórico das notificações.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF061 | Notificar usuários sobre promoções da lista de desejos. | Must |
-| RF062 | Mencionar individualmente os usuários interessados. | Must |
-| RF063 | Apresentar informações da promoção em embeds do Discord. | Must |
-| RF064 | Disponibilizar um link para a página oficial do produto. | Must |
-| RF065 | Evitar alertas duplicados, permitindo notificações de novas ocorrências promocionais. | Must |
-| RF066 | Registrar notificações enviadas. | Must |
-| RF067 | Notificar usuários sobre promoções de DLCs. | Should |
-| RF068 | Permitir habilitar e desabilitar notificações pessoais. | Must |
-| RF069 | Agrupar usuários interessados na mesma promoção. | Must |
-| RF070 | Permitir receber notificações por mensagem privada. | Could |
-| RF071 | Notificar sobre novas reduções de preço durante uma promoção. | Should |
+| ID    | Requisito                                                                             | Prioridade |
+| ----- | ------------------------------------------------------------------------------------- | ---------- |
+| RF061 | Notificar usuários sobre promoções da lista de desejos.                               | Must       |
+| RF062 | Mencionar individualmente os usuários interessados.                                   | Must       |
+| RF063 | Apresentar informações da promoção em embeds do Discord.                              | Must       |
+| RF064 | Disponibilizar um link para a página oficial do produto.                              | Must       |
+| RF065 | Evitar alertas duplicados, permitindo notificações de novas ocorrências promocionais. | Must       |
+| RF066 | Registrar notificações enviadas.                                                      | Must       |
+| RF067 | Notificar usuários sobre promoções de DLCs.                                           | Should     |
+| RF068 | Permitir habilitar e desabilitar notificações pessoais.                               | Must       |
+| RF069 | Agrupar usuários interessados na mesma promoção.                                      | Must       |
+| RF070 | Permitir receber notificações por mensagem privada.                                   | Could      |
+| RF071 | Notificar sobre novas reduções de preço durante uma promoção.                         | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -218,17 +218,17 @@ Gerenciamento do envio e histórico das notificações.
 
 Monitoramento de novidades relacionadas ao universo dos jogos.
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF072 | Identificar jogos temporariamente gratuitos. | Should |
-| RF073 | Diferenciar jogos gratuitos permanentes de ofertas temporárias. | Should |
-| RF074 | Notificar sobre lançamentos de jogos. | Should |
-| RF075 | Notificar sobre lançamentos de DLCs. | Should |
-| RF076 | Identificar novas demos disponíveis. | Should |
-| RF077 | Notificar antes do encerramento de resgates gratuitos. | Could |
-| RF078 | Identificar aberturas de pré-venda. | Could |
-| RF079 | Permitir consultar próximos lançamentos. | Could |
-| RF080 | Diferenciar fins de semana gratuitos de jogos gratuitos para resgate permanente. | Should |
+| ID    | Requisito                                                                        | Prioridade |
+| ----- | -------------------------------------------------------------------------------- | ---------- |
+| RF072 | Identificar jogos temporariamente gratuitos.                                     | Should     |
+| RF073 | Diferenciar jogos gratuitos permanentes de ofertas temporárias.                  | Should     |
+| RF074 | Notificar sobre lançamentos de jogos.                                            | Should     |
+| RF075 | Notificar sobre lançamentos de DLCs.                                             | Should     |
+| RF076 | Identificar novas demos disponíveis.                                             | Should     |
+| RF077 | Notificar antes do encerramento de resgates gratuitos.                           | Could      |
+| RF078 | Identificar aberturas de pré-venda.                                              | Could      |
+| RF079 | Permitir consultar próximos lançamentos.                                         | Could      |
+| RF080 | Diferenciar fins de semana gratuitos de jogos gratuitos para resgate permanente. | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -238,18 +238,18 @@ Monitoramento de novidades relacionadas ao universo dos jogos.
 
 ## Requisitos complementares (RF081–RF090)
 
-| ID | Requisito | Prioridade |
-| --- | --- | --- |
-| RF081 | Permitir cadastro manual de jogos em lote. | Should |
-| RF082 | Suspender o monitoramento de usuários que saírem dos servidores autorizados. | Must |
-| RF083 | Restaurar configurações de usuários que retornarem dentro de sete dias. | Must |
-| RF084 | Excluir dados pessoais após o encerramento do período de retenção. | Must |
-| RF085 | Permitir configurar o monitoramento de ofertas em outras lojas. | Could |
-| RF086 | Identificar ofertas que representam novos recordes de preço. | Should |
-| RF087 | Identificar promoções recorrentes. | Should |
-| RF088 | Informar quando um limite de utilização for atingido. | Must |
-| RF089 | Permitir ao responsável autorizar ou revogar servidores. | Must |
-| RF090 | Permitir consultar a data e o resultado da última sincronização. | Should |
+| ID    | Requisito                                                                    | Prioridade |
+| ----- | ---------------------------------------------------------------------------- | ---------- |
+| RF081 | Permitir cadastro manual de jogos em lote.                                   | Should     |
+| RF082 | Suspender o monitoramento de usuários que saírem dos servidores autorizados. | Must       |
+| RF083 | Restaurar configurações de usuários que retornarem dentro de sete dias.      | Must       |
+| RF084 | Excluir dados pessoais após o encerramento do período de retenção.           | Must       |
+| RF085 | Permitir configurar o monitoramento de ofertas em outras lojas.              | Could      |
+| RF086 | Identificar ofertas que representam novos recordes de preço.                 | Should     |
+| RF087 | Identificar promoções recorrentes.                                           | Should     |
+| RF088 | Informar quando um limite de utilização for atingido.                        | Must       |
+| RF089 | Permitir ao responsável autorizar ou revogar servidores.                     | Must       |
+| RF090 | Permitir consultar a data e o resultado da última sincronização.             | Should     |
 
 ## Revisões e decisões vinculantes
 
