@@ -26,7 +26,16 @@ para SQL e inicialização de cluster estão explicitamente separadas.
 
 ## Consolidação final
 
-O [relatório final e checklist pré-commit](roadmap/foundation-final-consolidation.md)
-consolida as evidências confirmadas de 32 testes, banco e build Docker. As
-pendências atuais são segurança, CI remoto e aceite; procedimentos anteriores
+O [relatório final e histórico de pré-commit](roadmap/foundation-final-consolidation.md)
+consolida as evidências confirmadas de 32 testes, banco e build Docker. A
+configuração técnica está concluída e o CI foi aprovado. A confirmação do backup externo protegido é pendência administrativa; procedimentos anteriores
 permanecem como histórico e não devem ser repetidos sem necessidade.
+
+## Encerramento formal
+
+**READY — configuração técnica concluída.** Consulte o
+[marco 01.12.2 — PAUSE: Environment Ready](roadmap/environment-ready.md) e o
+[progresso](roadmap/progress.md). O commit 88ed036d9128bfcfa84bd2f6b26f5db763224754
+e o Foundation CI #1 aprovado encerram as pendências técnicas anteriores.
+Backup externo protegido: confirmação administrativa pendente. A05: primeira
+release. A etapa 01.13 não está autorizada. Histórico preservado nos relatórios.
