@@ -1,0 +1,72 @@
+name: Foundation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    container: node:24-bookworm
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-bookworm
+        env:
+          POSTGRES_DB: takamiya_test
+          POSTGRES_USER: takamiya_ci_admin
+          POSTGRES_PASSWORD: disposable-ci-admin-password
+        options: >-
+          --health-cmd "pg_isready -U takamiya_ci_admin -d takamiya_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_NAME: takamiya_test
+      DB_USER: takamiya_app_test
+      DB_PASSWORD: disposable-ci-app-password
+      DB_POOL_MAX: '1'
+      DB_SSL: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Select npm 11
+        run: npm install --global npm@11
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - name: Install CI PostgreSQL client
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends postgresql-client
+          rm -rf /var/lib/apt/lists/*
+      - name: Initialize isolated CI roles
+        env:
+          PGHOST: postgres
+          PGPASSWORD: disposable-ci-admin-password
+          TAKAMIYA_ENV: test
+          POSTGRES_DB: takamiya_test
+          POSTGRES_USER: takamiya_ci_admin
+          MIGRATION_DB_PASSWORD: disposable-ci-migration-password
+        run: bash scripts/database/initialize-new-cluster.sh
+      - name: Unit tests and coverage
+        run: npm run test:cov
+      - run: npm run test:integration
+      - run: npm run test:e2e
+      - run: npm run build

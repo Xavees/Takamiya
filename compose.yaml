@@ -1,0 +1,65 @@
+name: takamiya-dev
+services:
+  app:
+    build:
+      context: .
+      target: development
+    init: true
+    command: sleep infinity
+    environment:
+      NODE_ENV: development
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_NAME: takamiya_dev
+      DB_USER: takamiya_app_dev
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_POOL_MAX: '2'
+      DB_SSL: 'false'
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: takamiya_dev
+      POSTGRES_USER: ${POSTGRES_USER:-takamiya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      TAKAMIYA_ENV: development
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:-}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./scripts/database/initialize-new-cluster.sh:/docker-entrypoint-initdb.d/10-takamiya.sh:ro
+    healthcheck:
+      test:
+        [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  db-test:
+    profiles: [test]
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: takamiya_test
+      POSTGRES_USER: takamiya_test_admin
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-}
+      TAKAMIYA_ENV: test
+      DB_PASSWORD: ${TEST_DB_PASSWORD:-}
+      MIGRATION_DB_PASSWORD: ${TEST_MIGRATION_DB_PASSWORD:-}
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ./scripts/database/initialize-new-cluster.sh:/docker-entrypoint-initdb.d/10-takamiya.sh:ro
+    healthcheck:
+      test:
+        [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  node_modules:
+  postgres_data:

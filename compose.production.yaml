@@ -1,0 +1,55 @@
+name: takamiya-production
+services:
+  app:
+    build:
+      context: .
+      target: production
+    init: true
+    restart: on-failure:5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_NAME: takamiya
+      DB_USER: takamiya_app
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      DB_POOL_MAX: '2'
+      DB_SSL: 'false'
+    depends_on:
+      db:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  db:
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: takamiya
+      POSTGRES_USER: ${POSTGRES_USER:-takamiya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no ambiente de produção}
+      TAKAMIYA_ENV: production
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:-}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./scripts/database/initialize-new-cluster.sh:/docker-entrypoint-initdb.d/10-takamiya.sh:ro
+    healthcheck:
+      test:
+        [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  postgres_data:

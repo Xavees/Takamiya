@@ -1,0 +1,77 @@
+{
+  "name": "Takamiya — Node 24 + PostgreSQL 18",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/app",
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "postCreateCommand": "npm ci && bash .devcontainer/verify-tools.sh",
+  "postStartCommand": "git config --global --replace-all safe.directory /app '^/app$'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "icrawl.discord-vscode",
+        "oxc.oxc-vscode",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-containers",
+        "ms-vscode-remote.remote-containers",
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+        "GitHub.vscode-pull-request-github",
+        "usernamehw.errorlens",
+        "pkief.material-icon-theme",
+        "christian-kohler.npm-intellisense",
+        "christian-kohler.path-intellisense",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "mikestead.dotenv",
+        "redhat.vscode-yaml",
+        "yzhang.markdown-all-in-one",
+        "Gruntfuggly.todo-tree",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-portuguese-brazilian",
+        "vivaxy.vscode-conventional-commits"
+      ],
+      "settings": {
+        "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][yaml][markdown][html][css][scss]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true
+        },
+        "editor.codeActionsOnSave": {
+          "source.fixAll.oxc": "explicit"
+        },
+        "prettier.requireConfig": true,
+        "cSpell.language": "en,pt-BR",
+        "cSpell.words": ["Takamiya"],
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "typescript.enablePromptUseWorkspaceTsdk": true,
+        "oxc.enable.oxlint": true,
+        "oxc.enable.oxfmt": false,
+        "oxc.path.oxlint": "/app/node_modules/oxlint/bin/oxlint",
+        "oxc.path.node": "/usr/local/bin/node",
+        "oxc.requireConfig": true,
+        "oxc.lint.run": "onSave",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "git.enabled": true,
+        "git.path": "/usr/bin/git",
+        "files.exclude": {
+          "**/dist": true,
+          "**/coverage": true,
+          "**/*.tsbuildinfo": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/dist": true,
+          "**/coverage": true
+        },
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/dist/**": true,
+          "**/coverage/**": true
+        }
+      }
+    }
+  }
+}
