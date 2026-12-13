@@ -1,5 +1,29 @@
 # Consolidação final e checklist de pré-commit
 
+## Encerramento das decisões complementares — 13/12/2026
+
+**PD01–PD07 resolvidas e aprovadas. Planejamento: 92 RF, 84 RNF, 150 RN, 18 ADRs e 12 diagramas.** A [revisão documental encerrada](documentation-review.md) registra os acréscimos sequenciais e a [matriz](../requirements/traceability-matrix.md) mantém a rastreabilidade individual. Consentimento, reserva/recuperação e expurgo exigem adequações físicas futuras: não foram implementados nem alteraram o DDL. Não há novas decisões de negócio abertas entre PD01–PD07.
+
+Configuração técnica concluída e validada; Foundation CI #5 aprovado conforme evidência anterior. Esses resultados não certificam as novas regras em código. **PAUSE — Environment Ready preservada.** Próxima etapa: **01.13 — Discord Developer Portal**, somente mediante autorização explícita. Backup externo protegido: confirmação administrativa pendente. A05 adiado até a primeira release. Sem entidades, migrations, SQL, dependências/infraestrutura/volumes alterados, commit ou push nesta atualização.
+
+### Histórico anterior ao encerramento das PD
+
+Menções abaixo a sete questões ainda abertas ou a 90 RF/83 RNF/132 RN são históricas e foram superadas pelas decisões aprovadas acima.
+
+## Revisão documental final — 13/12/2026
+
+**Configuração técnica concluída e validada. Foundation CI #5 aprovado, conforme confirmação do responsável. Planejamento documentado; PAUSE — Environment Ready preservada.**
+
+As 90 RF, 83 RNF, 132 RN, 18 ADRs de planejamento, os modelos conceitual/lógico/físico, 12 diagramas e a matriz foram conferidos documentalmente. RN121–RN132 adotam a redação de referência fornecida pelo responsável, como consolidação de planejamento, sem alegação de transcrição literal. As pendências que exigem decisão estão no [relatório de revisão](documentation-review.md).
+
+Entidades TypeORM e migrations de negócio **ainda não foram implementadas**. As 12 tabelas serão implementadas progressivamente nos respectivos módulos, mediante autorização. O [SQL versionado](../database/takamiya-schema-mvp.sql) é referência de modelagem; não foi executado. A próxima etapa de desenvolvimento é **01.13 — Discord Developer Portal**, não iniciada nesta revisão e dependente de autorização explícita.
+
+Evidências anteriores de 32 testes e auditorias sem vulnerabilidades são preservadas como histórico. Nesta sessão Windows, npm run check passou pelo lint e falhou no typecheck por pacotes ausentes no node_modules local; não se declara aprovação de um novo check documental. Não houve instalação, alteração de infraestrutura, SQL, mudança em dados/volumes, commit ou push. Confirmação do backup externo protegido segue pendência administrativa. A05 permanece adiado até a primeira release.
+
+## Histórico anterior à revisão documental final
+
+Registros do CI #1 e avaliações anteriores são históricos; o estado mais recente informado pelo responsável é Foundation CI #5 aprovado. Procedimentos anteriores não autorizam repetir configurações nem aplicar o SQL de referência.
+
 ## Encerramento formal — 12/12/2026
 
 **READY — configuração técnica concluída. Marco 01.12.2 — PAUSE: Environment Ready.**

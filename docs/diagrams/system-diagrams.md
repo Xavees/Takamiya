@@ -24,9 +24,9 @@ Documento consolidado de projeto, não engenharia reversa de funcionalidades exi
 ## Convenções
 
 - Linhas tracejadas indicam dependências ou expansão futura conforme legenda local.
-- Limites: 40 jogos desejados e 80 DLCs monitoradas **por usuário**, independentemente da guild; 500 produtos distintos globalmente, incluindo DLCs futuras. A biblioteca não tem limite individual fixo.
+- Limites: 40 produtos comerciais de jogos e 80 de DLC em cotas independentes **por usuário**, inclusive pausados e sem multiplicação por guild; 500 produtos comerciais distintos ativos globalmente, incluindo DLCs, contados uma vez entre regiões/moedas. A biblioteca não tem limite individual fixo.
 - Valores monetários: centavos inteiros, BRL no MVP. Identidade comercial: loja + tipo de identificador externo + identificador externo.
-- As referências às RN124–RN132 seguem a numeração provisória do documento de regras consolidado; precisam de confirmação.
+- RN121–RN132 seguem a redação consolidada confirmada pelo responsável em 13/12/2026.
 - Não se presume acesso a APIs privadas, entrega exatamente uma vez ou disponibilidade de hospedagem gratuita.
 
 ## DIA001 — Contexto
@@ -375,7 +375,7 @@ Portas ilustrativas, não lista exaustiva. Transações, locks, capacidade e rel
 
 ## DIA006 — DER
 
-O DER representa o SQL `takamiya-scheme.sql` enviado pelo responsável. PK/FK/UK individuais são indicadas; unicidades compostas estão na tabela após o diagrama. `nullable` indica ausência permitida. Os tipos são abreviados para compatibilidade Mermaid; tamanhos, defaults, CHECK e índices permanecem no SQL e em `database-model.md`.
+O DER representa a referência de modelagem [takamiya-schema-mvp.sql](../database/takamiya-schema-mvp.sql), anteriormente mencionada como `takamiya-scheme.sql`. PK/FK/UK individuais são indicadas; unicidades compostas estão na tabela após o diagrama. `nullable` indica ausência permitida. Os tipos são abreviados para compatibilidade Mermaid; tamanhos, defaults, CHECK e índices permanecem no SQL e em `database-model.md`.
 
 ```mermaid
 erDiagram
@@ -527,29 +527,32 @@ sequenceDiagram
     participant D as Discord adapter
     participant W as Wishlist use case
     participant C as Catalog/Pricing
-    participant S as Steam provider
     participant P as PostgreSQL
     U->>D: /desejos adicionar
-    D-->>U: Confirmar interação em até 3s (privado)
-    D->>W: Identidade e produto selecionado
+    D-->>U: Confirmar interação privada
+    D->>W: Usuário e produto selecionado
     W->>P: Validar usuário e guild autorizada
-    W->>C: Resolver produto e consultar preço
-    C->>S: Consulta sob demanda
-    S-->>C: Dados ou falha
-    C-->>W: Observação validada ou indisponível
-    W->>P: Transação: revalidar cotas, unicidade e estado
-    alt Limite ou duplicidade
-        P-->>W: Recusar inclusão sem excluir registros
-        W-->>D: Resultado compreensível
-    else Inclusão permitida
-        W->>P: Persistir catálogo/desejo e dados válidos conforme política
-        P-->>W: Commit
-        W-->>D: Desejo registrado e preço/promoção quando conhecido
+    W->>C: Confirmar identidade comercial e consultar preço
+    C-->>W: Identidade e preço ou indisponibilidade
+    alt Identidade não confirmada
+        W-->>D: Bloquear inclusão com motivo compreensível
+    else Identidade confirmada
+        W->>P: Transação: revalidar cotas, capacidade e unicidade
+        alt Limite ou duplicidade
+            P-->>W: Recusar sem excluir registros
+        else Inclusão permitida
+            W->>P: Persistir desejo e dados válidos; commit
+            alt Preço indisponível
+                W-->>D: Informar ausência temporária; consultar nos ciclos seguintes
+            else Preço conhecido
+                W-->>D: Apresentar preço e promoção elegível
+            end
+        end
     end
     D-->>U: Resposta privada
 ```
 
-Não manter lock de banco durante HTTP. Se fonte falhar, preservar preço válido e sinalizar ausência/desatualização; detalhes de cadastro quando identidade comercial não foi confirmada precisam ser definidos. A informação imediata de promoção não deve expor preço-alvo nem provocar duplicação indevida do alerta público. RN001–RN015, RN048–RN056, RN081–RN090; RF025–RF030.
+PD01–PD03 e PD07 aprovadas: produtos de lojas diferentes ocupam posições distintas; cotas de jogos/DLC são independentes. Pausados mantêm cotas individuais; ativos consomem capacidade global uma vez por produto entre mercados. Não manter lock durante HTTP. Identidade não confirmada bloqueia; preço indisponível não bloqueia identidade válida nem vale zero. RN081, RN123, RN145–RN150; RF025.
 
 ## DIA008 — Monitoramento
 
@@ -558,10 +561,10 @@ flowchart TD
     A([Ciclo a cada 60 min]) --> B{Outro ciclo ativo?}
     B -->|Sim| Z([Não sobrepor])
     B -->|Não| C[Obter produtos e mercados com interesse ativo]
-    C --> D[Interromper itens sem interessados e fechar observação aberta]
+    C --> D[Interromper sem interessados ativos e liberar capacidade global]
     D --> E{Próximo produto?}
     E -->|Não| F([Registrar duração e resultado; liberar ciclo])
-    E -->|Sim| G[Consultar fonte com timeout e limites]
+    E -->|Sim| G[Consultar fonte respeitando orçamento do mercado]
     G --> H{Observação válida?}
     H -->|Não| I[Preservar último dado válido; registrar falha e retry limitado]
     I --> E
@@ -571,12 +574,12 @@ flowchart TD
     L --> E
     K -->|Sim| M[Identificar ocorrência nova ou redução elegível]
     K -->|Estado inconclusivo| E
-    M --> N[Selecionar destinatários ativos e elegíveis]
+    M --> N[Selecionar destinatários ativos e consentimento para menções]
     N --> O[Persistir notificações sem duplicar]
     O --> E
 ```
 
-A ausência de preço ou indisponibilidade não comprova fim de desconto. Limitar consultas concorrentes e compartilhar por mercado. Não inventar preços durante lacunas; primeira observação após retomada gera snapshot mesmo se igual. A capacidade 500 ainda exige validação. RF052–RF060; RN048–RN056 e diretrizes posteriores de histórico.
+A ausência de preço ou indisponibilidade não comprova fim de desconto. Limitar consultas concorrentes e compartilhar por mercado. Não inventar preços durante lacunas; primeira observação após retomada gera snapshot mesmo se igual. A capacidade 500 é por produto ativo, não mercado; sua viabilidade técnica exige testes. Reativação valida capacidade disponível sob concorrência; histórico permanece. RN145–RN148, RNF084. RF052–RF060; RN048–RN056 e diretrizes posteriores de histórico.
 
 ## DIA009 — Notificações
 
@@ -590,7 +593,7 @@ sequenceDiagram
     M->>R: Oferta e destinatários elegíveis por guild/canal
     R->>P: Transação: deduplicar e persistir PENDING com recipients
     W->>R: Buscar pendentes vencidas
-    W->>P: Reservar processamento e revalidar elegibilidade
+    W->>P: Reserva transacional e revalidação de elegibilidade e consentimento
     alt Sem destinatários ou destino inválido definitivo
         W->>R: CANCELLED ou FAILED conforme motivo
     else Envio elegível
@@ -599,16 +602,16 @@ sequenceDiagram
             D-->>W: Message ID
             W->>R: Registrar SENT e sent_at
         else Falha temporária confirmada
-            W->>R: Incrementar tentativas e reagendar PENDING
+            W->>R: Incrementar tentativas limitadas e reagendar se permitido
         else Falha definitiva
             W->>R: Registrar FAILED sem dados sensíveis
         else Resultado ambíguo
-            W->>R: Aplicar política de reconciliação a definir
+            W->>R: Registrar inconclusivo; reconciliar antes de reenviar quando possível
         end
     end
 ```
 
-Reserva/serialização é estratégia proposta para evitar workers concorrentes; o schema ainda não tem estado PROCESSING ou lease dedicado. Não manter transação aberta durante envio externo sem decisão explícita. Falha entre envio e confirmação persistida pode gerar ambiguidade: política de recuperação precisa de testes, sem promessa de exactly-once. Deduplicar por usuário, guild, ocorrência e preço; agrupar por canal, revalidar antes de enviar, respeitar consentimento e permissões. RF061–RF071; RN041–RN047, RN102–RN120; ADR-007.
+Reserva transacional é decisão aprovada em PD05 para evitar processamento concorrente; o schema ainda não tem estado PROCESSING ou lease dedicado. Não manter transação aberta durante envio externo sem decisão explícita. Falha entre envio e confirmação persistida pode gerar ambiguidade: a política aprovada limita tentativas, reconcilia quando possível e não permite reenvio indiscriminado; mecanismo físico e parâmetros ainda precisam de testes, sem garantia absoluta exactly-once. Deduplicar por usuário, guild, ocorrência e preço; agrupar por canal, revalidar antes de enviar, respeitar consentimento explícito vigente e permissões. Consentimento é revogável e independente de notifications_enabled, conforme PD04; RN133–RN140 e RF091–RF092. RF061–RF071; RN041–RN047, RN102–RN120; ADR-007.
 
 ## DIA010 — Promoções
 
@@ -641,7 +644,7 @@ stateDiagram-v2
     CANCELLED --> [*]
 ```
 
-Os quatro estados correspondem exatamente ao CHECK do SQL. O diagrama não cria transição de reenvio automático a partir de SENT ou FAILED. Resultado ambíguo precisa de política específica; número máximo de tentativas e backoff ainda precisam de configuração validada. RN041–RN047, RN053; ADR-007.
+Os quatro estados correspondem exatamente ao CHECK do SQL. O diagrama não cria transição de reenvio automático a partir de SENT ou FAILED. PD05 define reserva transacional, tentativas limitadas e reconciliação de resultados ambíguos antes de reenviar quando possível. Número máximo, backoff e representação física ainda precisam de configuração validada. O diagrama não adiciona estado ao DDL. RN041–RN047, RN053; ADR-007.
 
 ## DIA012 — Implantação
 
@@ -690,4 +693,8 @@ O PostgreSQL não publica porta no host por padrão. Dev e teste têm serviços 
 - [Decisões arquiteturais](../adr/architecture-decisions.md)
 - [Modelagem do banco](../database/database-model.md)
 
-O caminho remoto do `takamiya-scheme.sql` ainda não foi confirmado; a referência é o conteúdo SQL enviado diretamente em 12/12. Não há link relativo para o SQL até confirmar o caminho. A matriz completa de rastreabilidade é a próxima etapa. Antes de implementar, conferir consentimento público, contagem de jogos em múltiplas lojas e itens pausados, concorrência, retenção de notificações, recuperação de envios ambíguos e viabilidade das fontes externas. Nenhuma migration ou funcionalidade foi executada neste trabalho.
+O SQL de referência está versionado em [takamiya-schema-mvp.sql](../database/takamiya-schema-mvp.sql); não constitui uma migration nem estrutura já aplicada. A [matriz de rastreabilidade](../requirements/traceability-matrix.md) está documentada. PD01–PD07 estão [resolvidas e aprovadas](../requirements/business-rules.md#pd01-pd07). As [adequações físicas futuras](../database/database-model.md#adequações-físicas-futuras--não-implementadas) registram os trabalhos técnicos sem apresentá-los como implementados. São 12 diagramas identificados, com duas visões complementares no DIA005; não representam classes implementadas. Nenhum SQL ou migration foi executado nesta revisão.
+
+## Retenção e privacidade nos fluxos
+
+PD06 aprovada: logs 30 dias, notificações 90 dias; preservar deduplicação enquanto necessária com privacidade; histórico de preços indeterminado; dados pessoais por sete dias após saída de todos os servidores autorizados ou exclusão mediante solicitação. A retenção operacional nunca impede exclusão pessoal. O DER e as classes mostram a referência física existente, sem campos futuros de consentimento, lease ou reconciliação.

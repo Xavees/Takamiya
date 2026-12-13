@@ -1,6 +1,6 @@
 # Takamiya — Requisitos funcionais (RF)
 
-**Consolidação:** 12/12/2026 · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
+**Consolidação:** 13/12/2026 — PD01–PD07 resolvidas e aprovadas · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
 
 ## Objetivo
 
@@ -101,17 +101,17 @@ Gerenciamento do catálogo de jogos, DLCs e produtos das lojas.
 
 Gerenciamento das listas de desejos individuais.
 
-| ID    | Requisito                                                                               | Prioridade |
-| ----- | --------------------------------------------------------------------------------------- | ---------- |
-| RF025 | Adicionar jogos à lista de desejos e informar imediatamente sobre promoções existentes. | Must       |
-| RF026 | Permitir remover jogos da lista de desejos.                                             | Must       |
-| RF027 | Permitir consultar a lista de desejos.                                                  | Must       |
-| RF028 | Permitir definir um preço máximo desejado.                                              | Must       |
-| RF029 | Permitir selecionar entre qualquer desconto e preço máximo desejado.                    | Must       |
-| RF030 | Permitir alterar os critérios de monitoramento.                                         | Must       |
-| RF031 | Permitir pausar o monitoramento de um jogo.                                             | Should     |
-| RF032 | Permitir importar listas de desejos externas, quando disponíveis.                       | Could      |
-| RF033 | Permitir adicionar DLCs à lista de desejos.                                             | Should     |
+| ID    | Requisito                                                                                                                                                                        | Prioridade |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| RF025 | Adicionar produtos com identidade comercial confirmada à wishlist, informando promoções conhecidas ou indisponibilidade temporária do preço; bloquear identidade não confirmada. | Must       |
+| RF026 | Permitir remover jogos da lista de desejos.                                                                                                                                      | Must       |
+| RF027 | Permitir consultar a lista de desejos.                                                                                                                                           | Must       |
+| RF028 | Permitir definir um preço máximo desejado.                                                                                                                                       | Must       |
+| RF029 | Permitir selecionar entre qualquer desconto e preço máximo desejado.                                                                                                             | Must       |
+| RF030 | Permitir alterar os critérios de monitoramento.                                                                                                                                  | Must       |
+| RF031 | Permitir pausar o monitoramento de um jogo.                                                                                                                                      | Should     |
+| RF032 | Permitir importar listas de desejos externas, quando disponíveis.                                                                                                                | Could      |
+| RF033 | Permitir adicionar DLCs à lista de desejos.                                                                                                                                      | Should     |
 
 **Critérios de aceitação originais do módulo:**
 
@@ -255,8 +255,8 @@ Monitoramento de novidades relacionadas ao universo dos jogos.
 
 - RF006, RF008, RF025, RF029, RF034, RF038, RF040, RF041, RF065 e RF069 incorporam as revisões de 00.6. RF069 passa de Should para Must.
 - RF029 substitui o filtro obrigatório por porcentagem mínima pelos modos `ANY_DISCOUNT` e `TARGET_PRICE`. A porcentagem permanece informativa.
-- RF025 informa promoção existente na resposta da inclusão; a elegibilidade de alertas segue as regras de negócio.
-- Limites individuais: 40 jogos na wishlist e 80 DLCs monitoradas por usuário, independentemente do servidor. Limite global inicial: 500 produtos distintos, incluindo DLCs, deduplicados por loja, região e moeda.
+- RF025 admite preço temporariamente indisponível apenas com identidade comercial confirmada, informa a situação e permite novas consultas nos ciclos seguintes, sem presumir zero; promoção conhecida é informada na inclusão.
+- Limites individuais: 40 produtos comerciais de jogos na wishlist e 80 produtos de DLC em cota independente por usuário, sem multiplicação por servidor. Lojas diferentes ocupam posições distintas. Itens pausados continuam ocupando cotas individuais. Limite global: 500 produtos comerciais distintos ativos, contados uma vez entre regiões/moedas, incluindo DLCs; orçamento de consultas por mercado controlado separadamente.
 - Retenção pessoal: sete dias após saída de todos os servidores autorizados; exclusão antecipada sob solicitação.
 - Catálogo sob demanda e histórico de preços preservado indefinidamente, com monitoramento interrompido quando não houver interessados.
 - Integrações externas e metas de capacidade dependem de validação técnica; os requisitos não representam funcionalidades já entregues.
@@ -268,3 +268,14 @@ Relacionar cada RF a casos de uso, regras de negócio, issues e testes durante a
 ## Origem
 
 Levantamento 00.4 e revisão 00.6 enviados pelo responsável, com decisões posteriores sobre limites e catálogo. Consulte [regras de negócio](business-rules.md) e [requisitos não funcionais](non-functional-requirements.md).
+
+## Complementos aprovados — PD04 e PD05
+
+Total: **92 requisitos funcionais**. Os 90 IDs anteriores permanecem preservados; os dois novos requisitos distinguem o controle independente de menções e a recuperação de resultados ambíguos de simples habilitação de notificações ou deduplicação.
+
+| ID    | Requisito                                                                                                                                   | Prioridade |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| RF091 | Permitir conceder e revogar consentimento explícito para menções públicas, independentemente da preferência geral de notificações.          | Must       |
+| RF092 | Reconciliar resultados ambíguos de envio de notificações antes de reenviar, quando possível, registrando falhas e resultados inconclusivos. | Must       |
+
+Critérios de aceitação planejados: revogação de consentimento deve impedir novas menções públicas; notifications_enabled não vale como consentimento. Envios devem ter reserva transacional, tentativas limitadas e registro de falhas/inconclusivos; não reenviar indiscriminadamente nem prometer exactly-once. Esses critérios não foram implementados. PD01–PD07 estão [resolvidas e aprovadas](business-rules.md#pd01-pd07).

@@ -81,4 +81,4 @@ já configurado e permanece restrita a `dist`.
 
 ## Atualização das etapas 01.8–01.12
 
-O inventário acima inclui a infraestrutura preparada nesta revisão. Zod e TypeORM foram declarados, mas sua instalação e o lockfile permanecem pendentes por bloqueio de rede. A pipeline e as novas suítes foram criadas; isso não equivale a validações aprovadas. Consulte ../roadmap/environment-ready.md para as evidências atuais. O marco PAUSE permanece obrigatório.
+O inventário acima inclui a infraestrutura preparada nesta revisão. Zod e TypeORM estão instalados e a configuração técnica está concluída e validada; Foundation CI #5 aprovado conforme confirmação do responsável. O planejamento está documentado. Entidades TypeORM e migrations de negócio ainda não foram implementadas; as tabelas serão criadas progressivamente nos respectivos módulos. A próxima etapa é 01.13 — Discord Developer Portal, dependente de autorização explícita. Consulte [prontidão](../roadmap/environment-ready.md). PAUSE — Environment Ready preservada.

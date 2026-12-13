@@ -60,6 +60,6 @@ As integrações de contas, bibliotecas, DLCs e descoberta de jogos serão imple
 
 ## 8. Estado do projeto
 
-A fundação técnica encontra-se configurada e validada localmente e pelo GitHub Actions.
+A configuração técnica está concluída e validada localmente e pelo GitHub Actions; Foundation CI #5 aprovado conforme confirmação do responsável. O planejamento está documentado; PD01–PD07 foram resolvidas e aprovadas. Totais: 92 RF, 84 RNF, 150 RN, 18 ADRs e 12 diagramas. As [adequações técnicas futuras](../database/database-model.md#adequações-físicas-futuras--não-implementadas) não estão implementadas.
 
-A implementação das funcionalidades permanece suspensa no marco 01.12.2 — PAUSE: Environment Ready, enquanto ocorre a consolidação da documentação de planejamento.
+Entidades TypeORM e migrations de negócio ainda não foram implementadas. As tabelas serão implementadas progressivamente nos respectivos módulos; o SQL versionado é referência de modelagem. A próxima etapa é 01.13 — Discord Developer Portal, somente mediante autorização explícita. Mantido o marco 01.12.2 — PAUSE: Environment Ready.

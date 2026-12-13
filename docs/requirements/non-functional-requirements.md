@@ -1,6 +1,6 @@
 # Takamiya — Requisitos não funcionais (RNF)
 
-**Consolidação:** 12/12/2026 · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
+**Consolidação:** 13/12/2026 — PD01–PD07 resolvidas e aprovadas · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
 
 ## Objetivo
 
@@ -100,13 +100,13 @@ Se uma operação for executada novamente devido a uma falha, ela não deverá p
 
 ### CAT-06 — Escalabilidade
 
-| ID     | Requisito                                                                                      | Prioridade |
-| ------ | ---------------------------------------------------------------------------------------------- | ---------- |
-| RNF032 | O sistema deverá atender inicialmente um servidor com até 50 membros.                          | Must       |
-| RNF033 | O sistema deverá suportar pelo menos cinco usuários utilizando comandos simultaneamente.       | Must       |
-| RNF034 | O sistema deverá suportar inicialmente 500 produtos distintos monitorados por ciclo.           | Should     |
-| RNF035 | A arquitetura deverá permitir atender múltiplos servidores futuramente.                        | Should     |
-| RNF036 | Novas integrações deverão poder ser adicionadas sem reconstruir as regras centrais do sistema. | Must       |
+| ID     | Requisito                                                                                                                                                            | Prioridade |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| RNF032 | O sistema deverá atender inicialmente um servidor com até 50 membros.                                                                                                | Must       |
+| RNF033 | O sistema deverá suportar pelo menos cinco usuários utilizando comandos simultaneamente.                                                                             | Must       |
+| RNF034 | O sistema deverá suportar inicialmente até 500 produtos comerciais distintos monitorados ativamente, incluindo DLCs, sem multiplicar a contagem por região ou moeda. | Should     |
+| RNF035 | A arquitetura deverá permitir atender múltiplos servidores futuramente.                                                                                              | Should     |
+| RNF036 | Novas integrações deverão poder ser adicionadas sem reconstruir as regras centrais do sistema.                                                                       | Must       |
 
 Não desenvolveremos uma infraestrutura distribuída para atender cinco pessoas, mas evitaremos decisões que impossibilitem o crescimento futuro.
 
@@ -168,14 +168,14 @@ A cobertura de 80% será uma meta inicial. Mais importante que atingir uma porce
 
 ### CAT-11 — Observabilidade
 
-| ID     | Requisito                                                                       | Prioridade |
-| ------ | ------------------------------------------------------------------------------- | ---------- |
-| RNF065 | O sistema deverá produzir logs estruturados.                                    | Must       |
-| RNF066 | Erros deverão possuir informações suficientes para investigação.                | Must       |
-| RNF067 | Logs não deverão expor informações sensíveis.                                   | Must       |
-| RNF068 | O sistema deverá registrar a duração e o resultado dos ciclos de monitoramento. | Must       |
-| RNF069 | O sistema deverá permitir verificar seu estado operacional.                     | Should     |
-| RNF070 | Os logs deverão possuir uma política de rotação e retenção.                     | Must       |
+| ID     | Requisito                                                                                                                                                                          | Prioridade |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| RNF065 | O sistema deverá produzir logs estruturados.                                                                                                                                       | Must       |
+| RNF066 | Erros deverão possuir informações suficientes para investigação.                                                                                                                   | Must       |
+| RNF067 | Logs não deverão expor informações sensíveis.                                                                                                                                      | Must       |
+| RNF068 | O sistema deverá registrar a duração e o resultado dos ciclos de monitoramento.                                                                                                    | Must       |
+| RNF069 | O sistema deverá permitir verificar seu estado operacional.                                                                                                                        | Should     |
+| RNF070 | Logs operacionais deverão ter rotação e retenção de 30 dias; histórico de notificações terá retenção de 90 dias, respeitando exclusão de dados pessoais e deduplicação necessária. | Must       |
 
 Não precisamos contratar serviços externos de observabilidade. Inicialmente, podemos utilizar o logger do NestJS e os mecanismos de gerenciamento de logs do Docker.
 
@@ -222,7 +222,7 @@ As metas de capacidade, desempenho, disponibilidade e memória exigem validaçã
 
 ## 4. Distribuição
 
-83 requisitos distribuídos nas 13 categorias originais.
+84 requisitos: 83 distribuídos nas 13 categorias originais e RNF084 como complemento de eficiência e custos aprovado por PD02.
 
 ## 5. Restrições arquiteturais
 
@@ -246,4 +246,12 @@ Essa independência nos permitirá alterar bibliotecas, integrações ou até me
 
 ## Origem e aplicação
 
-Levantamento original 00.5. Todos os 83 identificadores e descrições foram preservados. Consulte [requisitos funcionais](functional-requirements.md) e [regras de negócio](business-rules.md).
+Levantamento original 00.5. Os 83 identificadores originais foram preservados, com os refinamentos aprovados de PD01–PD07; RNF084 foi acrescentado sequencialmente. Consulte [requisitos funcionais](functional-requirements.md) e [regras de negócio](business-rules.md).
+
+## Complemento aprovado — PD02
+
+| ID     | Requisito                                                                                                                                                                         | Prioridade |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| RNF084 | Controlar separadamente o orçamento de requisições por produto comercial, região e moeda, independentemente da cota global de produtos ativos; Brasil/BRL será o mercado inicial. | Must       |
+
+Reserva transacional de notificações, tentativas controladas e reconciliação serão implementadas sobre PostgreSQL/TypeORM, sem Redis/RabbitMQ, conforme RN136–RN140 e ADR-007. A retenção operacional nunca impedirá a exclusão pessoal; cópias de deduplicação devem respeitar a política de privacidade. Valores técnicos de tentativas/backoff e orçamento de requisições ainda precisarão de configuração e testes; não são novas decisões de negócio pendentes. Total atual: **84 RNF**.

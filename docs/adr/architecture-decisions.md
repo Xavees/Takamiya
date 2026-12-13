@@ -27,7 +27,7 @@ Preservar [ADR operacional 0001](0001-environment-and-persistence.md). Ela possu
 
 ## Restrições transversais
 
-- Wishlist: 40 jogos por usuário; DLCs monitoradas: 80 por usuário, independentemente dos servidores. Limite global inicial: 500 produtos distintos.
+- Wishlist: 40 produtos comerciais de jogos e 80 produtos de DLC em cotas independentes por usuário, inclusive pausados; lojas diferentes ocupam posições distintas. Limite global: 500 produtos comerciais distintos ativos, sem multiplicação por região/moeda. PD01–PD07 resolvidas e aprovadas pelo responsável.
 - Não executar SQL de referência diretamente nem implementar módulos durante a PAUSE.
 - A05 (digests de imagens) permanece adiada até a primeira release.
 - Backup externo protegido ainda a confirmar; hospedagem de produção não validada.
@@ -229,7 +229,7 @@ Reinicializações e falhas não devem causar alertas repetidos.
 
 ### Decisão
 
-Persistir notificações PENDING, SENT, FAILED e CANCELLED e destinatários; registrar intenção em transação, revalidar antes do envio e deduplicar por usuário, servidor, ocorrência e preço.
+Persistir notificações PENDING, SENT, FAILED e CANCELLED e destinatários; registrar intenção e reservar processamento em transação PostgreSQL/TypeORM, impedir concorrência sobre a mesma notificação, revalidar elegibilidade, limitar tentativas, registrar falhas e resultados inconclusivos e reconciliar resultados ambíguos antes de reenviar quando possível. Deduplicar por usuário, servidor, ocorrência e preço, sem reenvio indiscriminado.
 
 ### Justificativa
 
@@ -237,7 +237,7 @@ Permite recuperação e rastreabilidade sem outbox genérica.
 
 ### Consequências e limitações
 
-Discord e banco não compartilham transação; tratar falhas ambíguas e concorrência explicitamente, sem prometer exactly-once.
+Discord e banco não compartilham transação: não prometer garantia absoluta exactly-once. PD05 aprova a política; a representação física de reserva/recuperação, seus prazos e parâmetros ainda precisam ser projetados e testados. Nenhuma alteração do DDL foi feita. Manter chamadas diretas, sem Redis, RabbitMQ ou Event Bus.
 
 ### Rastreabilidade
 
@@ -259,7 +259,7 @@ Vários usuários podem acompanhar o mesmo produto.
 
 ### Decisão
 
-Compartilhar consultas por produto de loja, região e moeda; ciclo inicial de 60 minutos; limitar a 500 produtos distintos globalmente.
+Compartilhar consultas por produto comercial, região e moeda; ciclo inicial de 60 minutos; limitar a 500 produtos comerciais distintos ativos globalmente, contando cada produto uma vez entre mercados. Controlar separadamente o orçamento de requisições por produto/região/moeda; Brasil/BRL inicialmente. Produtos sem interessados ativos liberam capacidade global; reativação exige capacidade disponível e validação contra concorrência, preservando histórico.
 
 ### Justificativa
 
@@ -379,7 +379,7 @@ Um jogo conceitual pode ter ofertas e propriedade diferentes por plataforma.
 
 ### Decisão
 
-Separar Game e StoreProduct; identificar produto pela loja, tipo de ID externo (APP/PACKAGE/BUNDLE) e ID externo; vínculo com Game pode ser opcional conforme tipo.
+Separar Game e StoreProduct; identificar produto pela loja, tipo de ID externo (APP/PACKAGE/BUNDLE) e ID externo; vínculo com Game pode ser opcional conforme tipo. PD01: cada produto comercial de jogo ocupa uma posição da cota de 40; o mesmo jogo em duas lojas ocupa duas posições. DLCs usam cota independente de 80; pausas mantêm cotas individuais.
 
 ### Justificativa
 
@@ -439,7 +439,7 @@ Identificadores e preferências são dados pessoais.
 
 ### Decisão
 
-Minimizar dados; listas e preços-alvo privados; menções públicas conforme preferência; suspender ao sair de todos os servidores autorizados, reter por sete dias e excluir após prazo ou solicitação imediata.
+Minimizar dados; wishlist, biblioteca e preços-alvo privados; menções públicas somente com consentimento explícito, revogável a qualquer momento e independente de notifications_enabled. Suspender ao sair de todos os servidores autorizados, reter dados pessoais por sete dias e excluir após prazo ou mediante solicitação. Logs operacionais: 30 dias; histórico de notificações: 90 dias; deduplicação enquanto necessária, respeitando privacidade. Retenção operacional não pode impedir exclusão pessoal.
 
 ### Justificativa
 
@@ -447,7 +447,7 @@ Protege usuários e reduz dados desnecessários.
 
 ### Consequências e limitações
 
-Preservar catálogo e histórico comercial não pessoal; conciliar exclusão com backups e auditoria em política específica.
+Preservar catálogo e histórico comercial não pessoal por tempo indeterminado. PD04/PD06 aprovadas; a futura representação de consentimento separado e a exclusão de vínculos pessoais em notificações/deduplicação exigem adequação física e testes. A necessidade de backup protegido continua administrativa.
 
 ### Rastreabilidade
 
@@ -559,7 +559,7 @@ Monitorar catálogo completo desperdiça recursos.
 
 ### Decisão
 
-Cadastrar produtos sob demanda; preservar histórico comercial indefinidamente, registrar mudanças e primeira observação após retomada; parar consultas sem interessados e fechar observação promocional com MONITORING_STOPPED, sem afirmar fim da oferta. Retomar com consulta válida.
+Cadastrar produtos sob demanda; preservar histórico comercial indefinidamente, registrar mudanças e primeira observação após retomada; parar consultas sem interessados e fechar observação promocional com MONITORING_STOPPED, sem afirmar fim da oferta. Retomar com nova consulta e capacidade global disponível. PD07 permite inclusão com identidade comercial confirmada mesmo sem preço: informar indisponibilidade e consultar novamente nos ciclos posteriores. Bloquear identidade não confirmada e nunca presumir preço zero.
 
 ### Justificativa
 
@@ -571,4 +571,8 @@ Lacunas de observação não provam continuidade ou encerramento de promoções;
 
 ### Rastreabilidade
 
-RNF078–080; RF047; RF052–055; decisões posteriores de modelagem. Referências aos documentos em `../requirements/`; vínculos indicativos, sujeitos à matriz de rastreabilidade.
+RNF078–080; RF047; RF052–055; RN124–RN132, confirmadas na revisão documental final. Referências aos documentos em `../requirements/`; vínculos indicativos, sujeitos à matriz de rastreabilidade.
+
+## Aprovação complementar PD01–PD07
+
+As sete decisões foram aprovadas pelo responsável em 13/12/2026 e refinam ADR-007, ADR-008, ADR-012, ADR-014 e ADR-018, sem criar outra arquitetura ou renumerar as 18 ADRs. Referências: RF091–RF092, RNF084, RN133–RN150. [Adequações físicas futuras](../database/database-model.md#adequações-físicas-futuras--não-implementadas) não representam implementação.

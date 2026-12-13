@@ -1,6 +1,8 @@
 -- Takamiya | MVP v0.3.0 | PostgreSQL 18
 -- Referencia consolidada de modelagem, 2026-12-10.
--- Executar apenas em banco vazio de desenvolvimento. Em producao, usar migrations TypeORM.
+-- Referencia documental: nao executar diretamente como etapa do desenvolvimento.
+-- Tabelas serao implementadas progressivamente por migrations TypeORM nos modulos.
+-- Entidades e migrations de negocio ainda nao implementadas; PAUSE Environment Ready.
 BEGIN;
 CREATE TABLE users (
  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

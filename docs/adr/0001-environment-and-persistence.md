@@ -1,6 +1,6 @@
 # ADR 0001 — Configuração e persistência da fundação
 
-Estado: implementação preparada, validação operacional pendente.
+Estado: fundação técnica concluída e validada; Foundation CI #5 aprovado conforme confirmação do responsável. PAUSE — Environment Ready preservada.
 
 ## Contexto e decisões preservadas
 
@@ -33,9 +33,7 @@ na major 18. Oxlint, Prettier e Vitest permanecem as ferramentas de qualidade.
 
 ## Consequências e limitações
 
-O novo código depende da instalação real dos pacotes e da atualização do lockfile.
-Não está aprovado para publicação enquanto npm ci e as verificações completas
-falharem. O script de inicialização não é aplicado a volumes previamente
+Instalação, lockfile, check e validações operacionais da fundação foram concluídos; a execução do Foundation CI #5 foi aprovada conforme confirmação do responsável. Entidades e migrations de negócio ainda não foram implementadas. O script de inicialização não é aplicado a volumes previamente
 inicializados. Mudanças administrativas nesses volumes exigem autorização
 específica, revisão e backup; esta tarefa não as executa.
 

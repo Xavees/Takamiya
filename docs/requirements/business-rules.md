@@ -1,23 +1,25 @@
 # Takamiya — Regras de negócio (RN)
 
-**Consolidação:** 12/12/2026 · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
+**Consolidação:** 13/12/2026 — PD01–PD07 resolvidas e aprovadas · **Estado:** especificação de planejamento; implementação e aceitação por requisito ainda pendentes.
 
 ## Objetivo
 
 Formalizar as decisões de comportamento do sistema. As regras orientam o domínio, os casos de uso, as migrations e os testes.
 
-**Proveniência:** RN001–RN120 foram recuperadas dos três textos originais. RN081 foi atualizada pela decisão posterior de 40 jogos. RN121–RN123 foram recuperadas em conteúdo (redação consolidada). As decisões associadas a RN124–RN132 foram recuperadas, mas a correspondência exata entre cada identificador e sua redação original não está disponível; a tabela final é uma reconstrução proposta, explicitamente sujeita à conferência.
+**Proveniência:** RN001–RN120 preservam o levantamento consolidado; RN081 incorpora a decisão posterior de 40 jogos. RN121–RN132 adotam a redação de referência confirmada pelo responsável na revisão documental final de 13/12/2026. Essa redação consolida decisões de planejamento e não é apresentada como transcrição literal da conversa original. Identificadores e redação deixam de ser provisórios; implementação continua pendente.
 
 ## Limites vigentes
 
-| Recurso                        | Limite                     | Abrangência                                                           |
-| ------------------------------ | -------------------------- | --------------------------------------------------------------------- |
-| Wishlist                       | 40 jogos                   | Por usuário, não por servidor                                         |
-| DLCs monitoradas               | 80                         | Por usuário, não por servidor                                         |
-| Produtos distintos monitorados | 500                        | Global, contabilizando produtos por loja, região e moeda; inclui DLCs |
-| Contas vinculadas              | 5                          | Por usuário e plataforma                                              |
-| Cadastro manual em lote        | 50 jogos                   | Por operação                                                          |
-| Biblioteca                     | Sem limite individual fixo | Por usuário                                                           |
+| Recurso                        | Limite                          | Abrangência                                             |
+| ------------------------------ | ------------------------------- | ------------------------------------------------------- |
+| Wishlist                       | 40 produtos comerciais de jogos | Por usuário; lojas diferentes ocupam posições distintas |
+| DLCs monitoradas               | 80 produtos comerciais          | Cota independente por usuário                           |
+| Produtos distintos monitorados | 500 ativos, incluindo DLCs      | Global; produto contado uma vez entre regiões e moedas  |
+| Contas vinculadas              | 5                               | Por usuário e plataforma                                |
+| Cadastro manual em lote        | 50 jogos                        | Por operação                                            |
+| Biblioteca                     | Sem limite individual fixo      | Por usuário                                             |
+
+Os limites individuais não se multiplicam pela quantidade de servidores. Dados pessoais são retidos por sete dias após a saída de todos os servidores autorizados; o histórico geral de preços é preservado por tempo indeterminado. Não confundir essa retenção com as propostas de retenção de logs/notificações.
 
 ## 1. Jogos adicionados durante uma promoção
 
@@ -140,7 +142,7 @@ O menor preço apresentado é o menor preço observado pelo Takamiya (ou por fon
 | ID    | Regra de negócio                                                                                                                             |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | RN065 | O monitoramento individual deverá ser suspenso quando o usuário sair de todos os servidores autorizados.                                     |
-| RN066 | O sistema deverá preservar os dados do usuário por sete dias após sua saída.                                                                 |
+| RN066 | O sistema deverá preservar os dados do usuário por sete dias após sua saída de todos os servidores autorizados.                              |
 | RN067 | Caso o usuário retorne dentro do período de retenção, suas configurações deverão ser restauradas.                                            |
 | RN068 | Após sete dias sem retorno, os dados pessoais deverão ser excluídos conforme a política de retenção.                                         |
 | RN069 | O sistema não deverá realizar consultas exclusivamente destinadas a usuários suspensos.                                                      |
@@ -175,52 +177,52 @@ Execução interna planejada pelo NestJS Schedule, não pelo GitHub Actions.
 
 ## 12. Limites de utilização
 
-| ID    | Regra de negócio                                                                                                                       |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| RN081 | Cada usuário poderá adicionar até 40 jogos à lista de desejos, independentemente do número de servidores autorizados de que participe. |
-| RN082 | A biblioteca não possuirá um limite individual fixo de jogos cadastrados.                                                              |
-| RN083 | Cada usuário poderá vincular até cinco contas por plataforma.                                                                          |
-| RN084 | O sistema poderá monitorar inicialmente até 500 produtos distintos.                                                                    |
-| RN085 | DLCs monitoradas deverão ser contabilizadas no limite global.                                                                          |
-| RN086 | O cadastro manual em lote deverá aceitar até 50 jogos por operação.                                                                    |
-| RN087 | Produtos monitorados por múltiplos usuários deverão ser contabilizados uma única vez por loja e região.                                |
-| RN088 | Ao atingir um limite, o sistema deverá informar o usuário sem excluir registros existentes.                                            |
-| RN089 | Os limites deverão ser configuráveis sem exigir alterações nas regras centrais do sistema.                                             |
-| RN090 | Somente o responsável pela aplicação poderá alterar os limites globais.                                                                |
+| ID    | Regra de negócio                                                                                                                                                             |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RN081 | Cada usuário poderá manter até 40 produtos comerciais de jogos na wishlist; o mesmo jogo em duas lojas ocupará duas posições, independentemente da quantidade de servidores. |
+| RN082 | A biblioteca não possuirá um limite individual fixo de jogos cadastrados.                                                                                                    |
+| RN083 | Cada usuário poderá vincular até cinco contas por plataforma.                                                                                                                |
+| RN084 | O sistema poderá monitorar ativamente até 500 produtos comerciais distintos globalmente, incluindo jogos e DLCs.                                                             |
+| RN085 | DLCs monitoradas deverão ser contabilizadas no limite global.                                                                                                                |
+| RN086 | O cadastro manual em lote deverá aceitar até 50 jogos por operação.                                                                                                          |
+| RN087 | O mesmo produto comercial monitorado por múltiplos usuários deverá ser contabilizado uma única vez na capacidade global, independentemente de região e moeda.                |
+| RN088 | Ao atingir um limite, o sistema deverá informar o usuário sem excluir registros existentes.                                                                                  |
+| RN089 | Os limites deverão ser configuráveis sem exigir alterações nas regras centrais do sistema.                                                                                   |
+| RN090 | Somente o responsável pela aplicação poderá alterar os limites globais.                                                                                                      |
 
 A capacidade global de 500 produtos é uma configuração inicial ainda não comprovada. Os limites devem ser respeitados também em reativações e operações concorrentes; a mesma consulta de produto/loja/região/moeda deve ser compartilhada.
 
 ## 13. Monitoramento de DLCs
 
-| ID    | Regra de negócio                                                                                                             |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------- |
-| RN091 | O usuário poderá selecionar o modo de monitoramento de DLCs individualmente para cada jogo.                                  |
-| RN092 | O modo `ALL_DLCS` deverá monitorar todas as DLCs elegíveis do jogo.                                                          |
-| RN093 | O modo `SELECTED_DLCS` deverá monitorar somente as DLCs selecionadas pelo usuário.                                           |
-| RN094 | O modo `DISABLED` deverá desativar o monitoramento automático de DLCs daquele jogo.                                          |
-| RN095 | DLCs comprovadamente adquiridas não deverão gerar alertas de compra.                                                         |
-| RN096 | DLCs cuja propriedade seja desconhecida poderão gerar notificações com um aviso específico.                                  |
-| RN097 | O usuário poderá registrar manualmente a propriedade de uma DLC.                                                             |
-| RN098 | Novas DLCs deverão ser incorporadas ao monitoramento quando o modo `ALL_DLCS` estiver ativo, respeitando os limites globais. |
-| RN099 | O modo `SELECTED_DLCS` não deverá incluir automaticamente novas DLCs.                                                        |
-| RN100 | O monitoramento deverá considerar a compatibilidade entre a DLC e a plataforma do jogo base.                                 |
-| RN101 | O usuário poderá alterar o modo de monitoramento a qualquer momento.                                                         |
+| ID    | Regra de negócio                                                                                                                         |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| RN091 | O usuário poderá selecionar o modo de monitoramento de DLCs individualmente para cada jogo.                                              |
+| RN092 | O modo `ALL_DLCS` deverá monitorar todas as DLCs elegíveis do jogo.                                                                      |
+| RN093 | O modo `SELECTED_DLCS` deverá monitorar somente as DLCs selecionadas pelo usuário.                                                       |
+| RN094 | O modo `DISABLED` deverá desativar o monitoramento automático de DLCs daquele jogo.                                                      |
+| RN095 | DLCs comprovadamente adquiridas não deverão gerar alertas de compra.                                                                     |
+| RN096 | DLCs cuja propriedade seja desconhecida poderão gerar notificações com um aviso específico.                                              |
+| RN097 | O usuário poderá registrar manualmente a propriedade de uma DLC.                                                                         |
+| RN098 | Novas DLCs deverão ser incorporadas ao monitoramento quando o modo ALL_DLCS estiver ativo, respeitando os limites individuais e globais. |
+| RN099 | O modo `SELECTED_DLCS` não deverá incluir automaticamente novas DLCs.                                                                    |
+| RN100 | O monitoramento deverá considerar a compatibilidade entre a DLC e a plataforma do jogo base.                                             |
+| RN101 | O usuário poderá alterar o modo de monitoramento a qualquer momento.                                                                     |
 
 Estados de propriedade: `OWNED` (não notificar compra), `NOT_OWNED` (notificar conforme preferências) e `UNKNOWN` (notificar com aviso). A importação da biblioteca não ativa automaticamente todas as DLCs. RN092 e RN098 são subordinadas aos limites individuais e globais.
 
 ## 14. Privacidade dos usuários
 
-| ID    | Regra de negócio                                                                                             |
-| ----- | ------------------------------------------------------------------------------------------------------------ |
-| RN102 | A lista de desejos deverá ser privada por padrão.                                                            |
-| RN103 | A biblioteca de jogos deverá ser privada por padrão.                                                         |
-| RN104 | Os preços máximos desejados não deverão ser divulgados publicamente.                                         |
-| RN105 | Notificações promocionais poderão ser publicadas no canal configurado.                                       |
-| RN106 | Notificações públicas poderão mencionar os usuários interessados.                                            |
-| RN107 | Consultas de informações pessoais deverão utilizar respostas privadas sempre que possível.                   |
-| RN108 | Administradores do servidor não deverão possuir acesso às listas privadas de outros usuários através do bot. |
-| RN109 | O usuário deverá poder solicitar a exclusão dos próprios dados.                                              |
-| RN110 | Identificadores de contas externas não deverão ser divulgados desnecessariamente.                            |
+| ID    | Regra de negócio                                                                                                        |
+| ----- | ----------------------------------------------------------------------------------------------------------------------- |
+| RN102 | A lista de desejos deverá ser privada por padrão.                                                                       |
+| RN103 | A biblioteca de jogos deverá ser privada por padrão.                                                                    |
+| RN104 | Os preços máximos desejados não deverão ser divulgados publicamente.                                                    |
+| RN105 | Notificações promocionais poderão ser publicadas no canal configurado.                                                  |
+| RN106 | Notificações públicas poderão mencionar somente usuários interessados com consentimento explícito vigente para menções. |
+| RN107 | Consultas de informações pessoais deverão utilizar respostas privadas sempre que possível.                              |
+| RN108 | Administradores do servidor não deverão possuir acesso às listas privadas de outros usuários através do bot.            |
+| RN109 | O usuário deverá poder solicitar a exclusão dos próprios dados.                                                         |
+| RN110 | Identificadores de contas externas não deverão ser divulgados desnecessariamente.                                       |
 
 Uma menção pública pode revelar interesse no jogo, embora as listas e preços-alvo permaneçam privados.
 
@@ -241,27 +243,27 @@ Uma menção pública pode revelar interesse no jogo, embora as listas e preços
 
 ## 16. Complementos de limites (RN121–RN123)
 
-| ID    | Regra de negócio — redação consolidada                                                                |
-| ----- | ----------------------------------------------------------------------------------------------------- |
-| RN121 | Cada usuário poderá monitorar até 80 DLCs, independentemente do servidor.                             |
-| RN122 | Uma mesma DLC não deverá ser contabilizada repetidamente para o mesmo usuário e produto comercial.    |
-| RN123 | A inclusão e a ativação de monitoramentos de DLCs deverão respeitar os limites individuais e globais. |
+| ID    | Regra de negócio — redação consolidada                                                                                                                        |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RN121 | Cada usuário poderá monitorar até 80 produtos comerciais de DLCs, em cota independente dos 40 produtos de jogos e da quantidade de servidores.                |
+| RN122 | Uma mesma DLC não deverá ser contabilizada repetidamente para o mesmo usuário e produto comercial.                                                            |
+| RN123 | Inclusões e ativações de monitoramentos deverão respeitar as cotas individuais e a capacidade global disponível, com validação protegida contra concorrência. |
 
 ## 17. Catálogo, histórico e monitoramento (RN124–RN132)
 
-> **Reconstrução para revisão:** o conteúdo das decisões foi recuperado do planejamento posterior e do SQL de referência. A atribuição individual dos IDs abaixo é provisória; não constitui transcrição literal da tabela original.
+> **Consolidação confirmada em 13/12/2026:** RN121–RN132 são a referência documental fornecida pelo responsável, sem alegação de transcrição literal.
 
-| ID provisório | Regra de negócio reconstruída                                                               |
-| ------------- | ------------------------------------------------------------------------------------------- |
-| RN124         | O catálogo interno deverá ser alimentado sob demanda.                                       |
-| RN125         | O sistema não deverá importar integralmente o catálogo das lojas sem necessidade.           |
-| RN126         | O histórico de preços observado deverá ser preservado por tempo indeterminado.              |
-| RN127         | O histórico deverá registrar alterações relevantes, evitando registros redundantes.         |
-| RN128         | O monitoramento deverá ser interrompido quando não houver usuários interessados no produto. |
-| RN129         | A interrupção do monitoramento deverá preservar o histórico existente.                      |
-| RN130         | O monitoramento deverá ser retomado quando houver novo interesse no produto.                |
-| RN131         | Lacunas no histórico não deverão ser interpretadas como ausência de alterações de preço.    |
-| RN132         | Ao retomar o monitoramento, o sistema deverá realizar uma nova consulta de preço.           |
+| ID    | Regra de negócio consolidada                                                                |
+| ----- | ------------------------------------------------------------------------------------------- |
+| RN124 | O catálogo interno deverá ser alimentado sob demanda.                                       |
+| RN125 | O sistema não deverá importar integralmente o catálogo das lojas sem necessidade.           |
+| RN126 | O histórico de preços observado deverá ser preservado por tempo indeterminado.              |
+| RN127 | O histórico deverá registrar alterações relevantes, evitando registros redundantes.         |
+| RN128 | O monitoramento deverá ser interrompido quando não houver usuários interessados no produto. |
+| RN129 | A interrupção do monitoramento deverá preservar o histórico existente.                      |
+| RN130 | O monitoramento deverá ser retomado quando houver novo interesse no produto.                |
+| RN131 | Lacunas no histórico não deverão ser interpretadas como ausência de alterações de preço.    |
+| RN132 | Ao retomar o monitoramento, o sistema deverá realizar uma nova consulta de preço.           |
 
 ## 18. Diretrizes de implementação recuperadas
 
@@ -269,8 +271,49 @@ Uma menção pública pode revelar interesse no jogo, embora as listas e preços
 - Ao interromper monitoramento, fechar a observação promocional com `MONITORING_STOPPED`, sem afirmar que a promoção real terminou.
 - Garantir limites e reativações sob transação; serializar registro de alertas e revalidar destinatários antes de enviar.
 - Não remover registros necessários à deduplicação de promoções abertas. Não prometer entrega exatamente uma vez diante de falhas ambíguas de envio.
-- Retenção de logs de 30 dias e notificações de 90 dias são propostas, não decisões definitivas; preservar a deduplicação necessária.
+- Retenção aprovada em PD06: logs operacionais de 30 dias e notificações de 90 dias; preservar deduplicação enquanto necessária, respeitando privacidade e exclusão pessoal.
 
 ## Origem
 
 Levantamento 00.6 (três partes), decisões posteriores de limites e modelagem, e SQL de referência do MVP. Consulte [requisitos funcionais](functional-requirements.md) e [requisitos não funcionais](non-functional-requirements.md).
+
+<a id="pd01-pd07"></a>
+
+## 19. Decisões complementares aprovadas — PD01–PD07
+
+Aprovadas pelo responsável em 13/12/2026. PD01–PD07 estão **resolvidas e aprovadas documentalmente**, não implementadas. Os IDs RN001–RN132 foram preservados e refinados; RN133–RN150 especificam comportamentos adicionais sem renumerar os anteriores. Total atual: **150 regras**.
+
+| Decisão | Aplicação vinculante                                                                                                                                                                                | Referências                       | Estado               |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------- |
+| PD01    | 40 produtos comerciais de jogos e 80 de DLC em cotas independentes; lojas diferentes ocupam posições distintas; nenhuma multiplicação por servidor                                                  | RN081, RN121, RN122               | Resolvida e aprovada |
+| PD02    | 500 produtos comerciais distintos ativos, contados uma vez entre mercados; orçamento por produto/região/moeda separado; Brasil/BRL inicialmente                                                     | RN084, RN087, RN147, RN148; RF046 | Resolvida e aprovada |
+| PD03    | Pausas mantêm cotas individuais; sem interessados ativos o produto libera capacidade global, preservando histórico; reativação depende de capacidade disponível e proteção concorrente              | RN123, RN128–RN132, RN145, RN146  | Resolvida e aprovada |
+| PD04    | Menções somente com consentimento explícito, revogável e independente de notificações; listas/biblioteca/preços-alvo privados                                                                       | RN102–RN108, RN133–RN135          | Resolvida e aprovada |
+| PD05    | Reserva transacional, tentativas limitadas, reconciliação quando possível, registro de resultados e nenhum reenvio indiscriminado ou garantia absoluta exactly-once; PostgreSQL/TypeORM sem brokers | RN136–RN140; ADR-004, ADR-007     | Resolvida e aprovada |
+| PD06    | Logs 30 dias; notificações 90; deduplicação enquanto necessária com privacidade; histórico de preços indefinido; dados pessoais sete dias após saída de todos os servidores ou exclusão solicitada  | RN066–RN072, RN126, RN141–RN144   | Resolvida e aprovada |
+| PD07    | Admitir preço indisponível somente com identidade comercial confirmada, informar e consultar novamente; identidade não confirmada bloqueia inclusão; nunca presumir zero                            | RN048–RN056, RN149, RN150         | Resolvida e aprovada |
+
+### Regras complementares sequenciais
+
+| ID    | Regra de negócio                                                                                                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RN133 | Menções públicas deverão exigir consentimento explícito do usuário.                                                                                                                                              |
+| RN134 | O usuário deverá poder revogar o consentimento para menções públicas a qualquer momento.                                                                                                                         |
+| RN135 | O consentimento para menções públicas deverá ser independente da preferência geral de notificações.                                                                                                              |
+| RN136 | O processamento de uma notificação deverá utilizar reserva transacional para impedir processamento concorrente da mesma notificação.                                                                             |
+| RN137 | As tentativas de envio de notificações deverão ser limitadas e controladas.                                                                                                                                      |
+| RN138 | Resultados ambíguos de envio deverão ser reconciliados antes de reenviar, quando possível.                                                                                                                       |
+| RN139 | Falhas e resultados inconclusivos de envio deverão ser registrados.                                                                                                                                              |
+| RN140 | Não deverão ocorrer reenvios indiscriminados nem ser prometida garantia absoluta de entrega exactly-once.                                                                                                        |
+| RN141 | Os logs operacionais deverão ser retidos por 30 dias.                                                                                                                                                            |
+| RN142 | O histórico de notificações deverá ser retido por 90 dias.                                                                                                                                                       |
+| RN143 | Registros necessários à deduplicação deverão ser preservados enquanto necessários, respeitando a política de privacidade.                                                                                        |
+| RN144 | A retenção operacional não deverá impedir a exclusão dos dados pessoais após sete dias da saída de todos os servidores autorizados ou mediante solicitação do usuário.                                           |
+| RN145 | Itens pausados deverão continuar ocupando suas respectivas cotas individuais de produtos de jogos ou DLCs.                                                                                                       |
+| RN146 | Produtos sem nenhum interessado ativo não deverão consumir capacidade global de monitoramento, preservando-se o histórico existente.                                                                             |
+| RN147 | Um mesmo produto comercial em diferentes regiões e moedas deverá ocupar uma única posição na capacidade global de monitoramento ativo.                                                                           |
+| RN148 | O orçamento de requisições por produto, região e moeda deverá ser controlado separadamente da capacidade global de produtos.                                                                                     |
+| RN149 | Um produto com identidade comercial confirmada deverá poder ser adicionado à wishlist mesmo sem preço disponível, informando a indisponibilidade temporária e realizando novas consultas nos ciclos posteriores. |
+| RN150 | A inclusão na wishlist deverá ser bloqueada quando a identidade comercial do produto não puder ser confirmada; indisponibilidade de preço nunca deverá ser interpretada como preço zero.                         |
+
+A seleção do mecanismo físico de consentimento, reserva/recuperação e deduplicação será realizada na implementação futura. Consulte as [adequações físicas pendentes](../database/database-model.md#adequações-físicas-futuras--não-implementadas). Nenhuma entidade, migration ou alteração de DDL foi realizada.

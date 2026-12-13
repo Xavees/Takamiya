@@ -2,7 +2,7 @@
 
 **Etapa:** 01.12.6 | **Escopo:** MVP v0.3.0 | **SGBD:** PostgreSQL 18  
 **Estado:** modelo planejado; não representa tabelas já implantadas.  
-**Base:** `takamiya-schema-mvp.sql`, referência de 10/12/2026.
+**Base:** [takamiya-schema-mvp.sql](takamiya-schema-mvp.sql), referência de 10/12/2026, anteriormente citada como `takamiya-scheme.sql`. Arquivo de modelagem; não executar como etapa de implantação.
 
 ## 1. Objetivo e princípios
 
@@ -117,18 +117,18 @@ Além desses 10 índices, PKs e constraints UNIQUE criam seus próprios índices
 
 ## 5. Regras que dependem da aplicação
 
-| Regra                              | Estratégia planejada                                                                                                                             |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 40 jogos desejados por usuário     | Contagem global por identidade Discord, não por guild; validar inclusão e concorrência em transação.                                             |
-| 80 DLCs por usuário                | Limite individual independente da quantidade de servidores; implementação futura.                                                                |
-| 500 produtos distintos globalmente | Compartilhar consultas por produto, região e moeda; incluir DLCs; validar capacidade e concorrência.                                             |
-| Catálogo sob demanda               | Criar registros quando necessários; não importar toda a loja antecipadamente.                                                                    |
-| Histórico indeterminado            | Registrar mudanças e primeira observação após retomada; preservar dados compartilhados.                                                          |
-| Produto sem interessados           | Interromper monitoramento, preservar histórico, fechar observação promocional com MONITORING_STOPPED; consultar novamente na retomada.           |
-| Falha externa                      | Preservar último preço válido; não inferir gratuidade ou fim de promoção.                                                                        |
-| Retenção pessoal                   | Suspender ao sair de todos os servidores autorizados; restaurar se retornar em sete dias; expurgar após prazo ou solicitação imediata.           |
-| Deduplicação de alertas            | Controlar por usuário, servidor, ocorrência e preço; serializar registro e revalidar antes do envio. O DDL atual não garante essa regra sozinho. |
-| Privacidade                        | Não revelar preços-alvo ou listas; menções públicas conforme preferências e autorização.                                                         |
+| Regra                                       | Estratégia planejada                                                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 40 produtos comerciais de jogos por usuário | Cada produto ocupa uma posição, inclusive pausado; mesmo jogo em lojas diferentes ocupa posições distintas; validação concorrente em transação.         |
+| 80 produtos comerciais de DLC por usuário   | Cota independente dos 40 jogos e dos servidores; pausados contam; implementação futura.                                                                 |
+| 500 produtos comerciais ativos globalmente  | Cada produto conta uma vez entre regiões/moedas, incluindo DLCs; sem interessados ativos libera posição. Orçamento de consultas por mercado é separado. |
+| Catálogo sob demanda                        | Criar registros quando necessários; não importar toda a loja antecipadamente.                                                                           |
+| Histórico indeterminado                     | Registrar mudanças e primeira observação após retomada; preservar dados compartilhados.                                                                 |
+| Produto sem interessados                    | Interromper monitoramento, preservar histórico, fechar observação promocional com MONITORING_STOPPED; consultar novamente na retomada.                  |
+| Falha externa                               | Preservar último preço válido; não inferir gratuidade ou fim de promoção.                                                                               |
+| Retenção pessoal                            | Suspender ao sair de todos os servidores autorizados; restaurar se retornar em sete dias; expurgar após prazo ou solicitação imediata.                  |
+| Deduplicação de alertas                     | Controlar por usuário, servidor, ocorrência e preço; serializar registro e revalidar antes do envio. O DDL atual não garante essa regra sozinho.        |
+| Privacidade                                 | Wishlist, biblioteca e preços-alvo privados; menções exigem consentimento explícito, revogável e independente da preferência geral de notificações.     |
 
 ## 6. Ambientes, migrations e privilégios
 
@@ -149,14 +149,28 @@ Estas relações são propostas de expansão, sem DDL definitivo neste documento
 
 ## 8. Pontos de revisão antes da implementação
 
-- Confirmar a versão do SQL no repositório: a consulta ao caminho docs/database/schema.sql retornou 404; a modelagem aqui usa a cópia original recuperada da biblioteca.
-- Definir precisamente a contagem de jogos em múltiplas lojas e o efeito de itens pausados sobre as cotas; não confundir limite de wishlist com capacidade de monitoramento ativo.
-- Validar a política de deduplicação e recuperação após falha entre envio Discord e persistência; não prometer entrega exatamente uma vez.
+- Caminho canônico confirmado nesta revisão: docs/database/takamiya-schema-mvp.sql. Não há arquivo takamiya-scheme.sql separado; referências a esse nome remetem à mesma referência documental, sem criar cópia divergente.
+- PD01–PD03 resolvidas: produto comercial é a unidade; regiões/moedas não multiplicam a cota global; pausados mantêm cotas individuais, mas sem interessados ativos não há consumo global. Implementar validação concorrente de inclusão/reativação.
+- PD05 aprovada: reserva transacional, tentativas limitadas, reconciliação quando possível, registro de falhas/inconclusivos e ausência de reenvio indiscriminado/exactly-once absoluto. Projetar mecanismo físico e parâmetros, sem brokers.
 - Revisar a representação de consentimento para menções públicas: o DDL possui notifications_enabled, mas não um campo de consentimento específico.
-- Revisar retenção de logs e notificações (30 e 90 dias são propostas no SQL), preservando dados necessários à deduplicação; sanitizar last_error.
+- PD06 aprovada: logs 30 dias e notificações 90 dias; deduplicação enquanto necessária com privacidade; exclusão pessoal não pode ser bloqueada pela retenção operacional. Comentários antigos do SQL que os chamam de propostas são históricos; este documento registra a decisão atual, sem alterar o SQL. Sanitizar last_error.
 - Confirmar viabilidade das fontes Steam e capacidade de 500 produtos antes de produção.
-- Conferir regras reconstruídas RN124–RN132 com o responsável.
+- RN121–RN132 confirmadas pelo responsável em 13/12/2026; aplicar futuramente com testes de negócio.
+
+## Adequações físicas futuras — não implementadas
+
+PD01–PD07 estão aprovadas e resolvidas como decisões de negócio. Os itens abaixo são trabalhos técnicos futuros, **não mudanças já aplicadas** ao modelo físico, ao DER ou ao DDL:
+
+| Área                   | Necessidade futura                                                                                                                                            | Limitação atual e referência                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Consentimento          | Representar autorização explícita revogável para menções, independente da habilitação geral de notificações; consultar novamente antes de mencionar           | users.notifications_enabled sozinho não representa esse consentimento; RN133–RN135, RF091                                                                  |
+| Reserva e recuperação  | Definir representação persistente/estratégia transacional de reserva, expiração/recuperação e resultados inconclusivos, sem manter lock de banco durante HTTP | notifications não tem lease, PROCESSING ou estado específico de reconciliação; não se escolhem colunas/enums finais nesta revisão; RN136–RN140, RF092      |
+| Deduplicação e expurgo | Manter evidências enquanto necessárias com privacidade; permitir exclusão pessoal apesar dos 90 dias de histórico operacional                                 | Projetar retenção, remoção de vínculos pessoais e recuperação sem reenvios indevidos; CASCADE atual não certifica sozinho a política completa; RN141–RN144 |
+| Cotas e orçamento      | Contar produtos ativos uma vez entre mercados; manter cotas individuais nos pausados; proteger ativações concorrentes e controlar requisições por mercado     | Cotas agregadas e orçamento não são garantidos apenas por UQs; futuras transações/testes; RN145–RN148, RNF084                                              |
+| Preço indisponível     | Permitir desejo somente com identidade confirmada; sinalizar ausência de preço sem inventar zero                                                              | A identidade precisa de validação pela aplicação; campos de preço opcionais não bastam; RN149–RN150, RF025                                                 |
+
+Os 12 CREATE TABLE e os 10 índices do SQL permanecem intactos. As classes e o DER continuam representando a referência atual, não a solução física futura de consentimento ou reserva. Entidades e migrations serão criadas progressivamente nos módulos quando autorizados.
 
 ## 9. Rastreabilidade e próximos passos
 
-Consultar `../requirements/functional-requirements.md`, `../requirements/non-functional-requirements.md`, `../requirements/business-rules.md` e `../adr/architecture-decisions.md`. O DER detalhado e o diagrama de classes serão produzidos na etapa 01.12.8; o diagrama de classes deve distinguir domínio de entidades ORM. Não foram executadas migrations, SQL, testes de banco ou alterações no GitHub nesta etapa documental.
+Consultar `../requirements/functional-requirements.md`, `../requirements/non-functional-requirements.md`, `../requirements/business-rules.md` e `../adr/architecture-decisions.md`. O DER detalhado e as visões de classes estão em [diagramas do sistema](../diagrams/system-diagrams.md); a [matriz](../requirements/traceability-matrix.md) também foi documentada. Entidades TypeORM e migrations de negócio ainda não foram implementadas. As 12 tabelas serão implementadas progressivamente nos respectivos módulos, após autorização; o SQL é referência de modelagem, não aplicação em lote obrigatória. Não foram executadas migrations, SQL, testes de banco ou alterações no GitHub nesta etapa documental.
